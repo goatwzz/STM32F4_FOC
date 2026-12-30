@@ -50,7 +50,7 @@
 | 角度传感 | 双路 MT6816 14-bit 磁编码器（SPI1 / SPI2） |
 | 电压与测温 | 母线分压 + 双路 NTC 热敏电阻（ADC3 连续 EMA 采样） |
 | 板载交互 | 1.14 寸 ST7789 LCD、编码旋钮、WS2812 RGB、蜂鸣器、W25Q32 Flash |
-| 通信接口 | UART1 115200 bps（64B 无锁 SPSC 队列 + CRC16 二进制协议） |
+| 通信接口 | 有线 Type-C (`CH340N`) + 配套 **CH9143 BLE 无线串口透传模块** + CAN (`TJA1051`) |
 
 ---
 
@@ -67,7 +67,7 @@ STM32F4_FOC/
 │   │   ├── foc_trial.c / trace.c # 64B 无锁串口协议与 20kHz 电流追踪缓冲
 │   │   └── board_demo.c          # 板级主循环、ADC3 温压、MT6816、LCD/RGB/遥测
 ├── Hardware/
-│   ├── PCB/                      # 立创 EDA 专业版工程 (.epro)、原理图 PDF、网表
+│   ├── PCB/                      # FOC 主板与 CH9143 无线串口立创 EDA 工程 (.epro)、原理图 PDF、网表
 │   ├── CAD/                      # SolidWorks 3D 结构件（电池仓、电机转接固定座）
 │   └── Photos/                   # 实机高清照片
 ├── tools/
