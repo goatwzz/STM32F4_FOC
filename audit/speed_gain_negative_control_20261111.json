@@ -1,0 +1,11 @@
+{
+  "only_parameter_changed": "speed Kp .008 -> .003 in temporary build include directory",
+  "production_sources_changed": false,
+  "expected_failure_observed": true,
+  "native_exit_code": 3,
+  "failure": "friction plant mean speed outside 35 +/- 1 RPM",
+  "mean_rpm": 31.735378,
+  "error_rms_rpm": 33.919834,
+  "log": "build/verification/gain_negative_control.log",
+  "temporary_configuration_sha256": "a672755b079338b021d0d6cde3165305d9d785a778a1e7a8445dba29578a6e08"
+}

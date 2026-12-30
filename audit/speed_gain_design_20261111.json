@@ -1,0 +1,968 @@
+{
+  "is_identified_hardware_model": false,
+  "linear_cases": [
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9689216135438693
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9630896974316503
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9689714213150753
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9631460726097641
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9690689312865769
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9632565437895034
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9734662330756213
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9683536278667777
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9734738207401201
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9683624878581001
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9734889412256341
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9683801437434987
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9746788814183156
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9697773828484371
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9746815780847601
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9697805460773283
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9746869640077682
+    },
+    {
+      "kp": 0.003,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9697868635647933
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9877467295717809
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9853333942481072
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9877466067014888
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.98533324595582
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.987746361021972
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9853329494423243
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9876987998889193
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.985275459353935
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9876987427021091
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9852753903043486
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9876986283422524
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9852752522207722
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9876761502516469
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9852480735848876
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9876761226485539
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.985248040248869
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9876760674455449
+    },
+    {
+      "kp": 0.006,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9852479735802199
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9909044097101661
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9891053478612004
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9909042295324735
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9891051324431802
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9909038691723506
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 5000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.989104701590958
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.990807063663094
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9889888461019094
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9908069747585145
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9889887397991969
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9908067969471822
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 10000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9889885271861243
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 5,
+      "spectral_radius": 0.9907592713488219
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.0005,
+      "period_ms": 6,
+      "spectral_radius": 0.9889316453713962
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 5,
+      "spectral_radius": 0.9907592272146873
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.001,
+      "period_ms": 6,
+      "spectral_radius": 0.9889315925980049
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 5,
+      "spectral_radius": 0.9907591389452014
+    },
+    {
+      "kp": 0.008,
+      "torque_acceleration_gain": 20000.0,
+      "current_tau_s": 0.002,
+      "period_ms": 6,
+      "spectral_radius": 0.9889314870472946
+    }
+  ],
+  "friction_cases": [
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.996529790574826,
+      "std_rpm": 0.017978893788459148,
+      "min_rpm": 34.9453327370945,
+      "max_rpm": 35.03479217942262
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99472327949461,
+      "std_rpm": 0.02413680034163684,
+      "min_rpm": 34.92888165325652,
+      "max_rpm": 35.06126293368974
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 33.3560651266963,
+      "std_rpm": 23.40439919975603,
+      "min_rpm": 0.02681060193008308,
+      "max_rpm": 68.68862086268534
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99799825503436,
+      "std_rpm": 0.01880079011502594,
+      "min_rpm": 34.94345000944313,
+      "max_rpm": 35.03446537159392
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99335356953031,
+      "std_rpm": 0.024103217717589918,
+      "min_rpm": 34.93531729994681,
+      "max_rpm": 35.05241294445237
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 35.00517425093918,
+      "std_rpm": 0.28010756009060195,
+      "min_rpm": 34.54958479870916,
+      "max_rpm": 35.47239892492241
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.992906101852334,
+      "std_rpm": 0.018400869637839934,
+      "min_rpm": 34.94281633163913,
+      "max_rpm": 35.03314036477318
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.996889843785986,
+      "std_rpm": 0.020544072061658876,
+      "min_rpm": 34.94089605502391,
+      "max_rpm": 35.04555908172511
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99926304909103,
+      "std_rpm": 0.03494224288296079,
+      "min_rpm": 34.92093352999447,
+      "max_rpm": 35.078560947374775
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.998892863222515,
+      "std_rpm": 0.017371638874315858,
+      "min_rpm": 34.946973858244476,
+      "max_rpm": 35.0347912587499
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99902220473932,
+      "std_rpm": 0.022558871158616805,
+      "min_rpm": 34.925922591528696,
+      "max_rpm": 35.057215246728596
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 38.39075426383605,
+      "std_rpm": 36.6058387434484,
+      "min_rpm": 0.0,
+      "max_rpm": 97.15488174419009
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 35.001315372493956,
+      "std_rpm": 0.016396600545156334,
+      "min_rpm": 34.95042850681764,
+      "max_rpm": 35.033657061560724
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 35.00142641104822,
+      "std_rpm": 0.02325118195273035,
+      "min_rpm": 34.934982215815005,
+      "max_rpm": 35.05469882785887
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 36.010212763930205,
+      "std_rpm": 30.580879699084722,
+      "min_rpm": 0.0,
+      "max_rpm": 83.28046464523786
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 35.00028058357313,
+      "std_rpm": 0.017788387889670014,
+      "min_rpm": 34.94684699530235,
+      "max_rpm": 35.039790672331186
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.999486535174995,
+      "std_rpm": 0.020840962532894254,
+      "min_rpm": 34.94694570147668,
+      "max_rpm": 35.05401213629641
+    },
+    {
+      "kp": 0.003,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 37.268614449755155,
+      "std_rpm": 23.412851590951067,
+      "min_rpm": 0.029219672120422032,
+      "max_rpm": 68.68564419009999
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99938386704532,
+      "std_rpm": 0.034304735367127207,
+      "min_rpm": 34.91303150023061,
+      "max_rpm": 35.06697390747255
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99731036115028,
+      "std_rpm": 0.03741802126027613,
+      "min_rpm": 34.912356106194046,
+      "max_rpm": 35.08199709000227
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.995794070894284,
+      "std_rpm": 0.06751927936935243,
+      "min_rpm": 34.850117418395044,
+      "max_rpm": 35.268380112239726
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99804022670054,
+      "std_rpm": 0.03349881846453031,
+      "min_rpm": 34.9131827396921,
+      "max_rpm": 35.06481120249693
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99768912404288,
+      "std_rpm": 0.0363275243212401,
+      "min_rpm": 34.902313681011925,
+      "max_rpm": 35.07430376926268
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99180368081684,
+      "std_rpm": 0.043812009990022646,
+      "min_rpm": 34.88602732719752,
+      "max_rpm": 35.0931515799662
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 35.00037901333424,
+      "std_rpm": 0.03292835878339902,
+      "min_rpm": 34.916363648059715,
+      "max_rpm": 35.06301228582052
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 35.00352890692326,
+      "std_rpm": 0.034294954414251205,
+      "min_rpm": 34.908152463541576,
+      "max_rpm": 35.069574565230475
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99280219109,
+      "std_rpm": 0.041759152987521066,
+      "min_rpm": 34.87995023482111,
+      "max_rpm": 35.10891460151517
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 35.002190211515625,
+      "std_rpm": 0.033175342269239884,
+      "min_rpm": 34.91367743632857,
+      "max_rpm": 35.06564873255856
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99245237445724,
+      "std_rpm": 0.04004585442650495,
+      "min_rpm": 34.900761393434024,
+      "max_rpm": 35.08413364359221
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 35.23825340278655,
+      "std_rpm": 7.513426618741578,
+      "min_rpm": 24.4282004388934,
+      "max_rpm": 47.50152087910169
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.999903304509715,
+      "std_rpm": 0.03245077110138316,
+      "min_rpm": 34.911274517154105,
+      "max_rpm": 35.06292794334055
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.991909136812524,
+      "std_rpm": 0.038138504558596506,
+      "min_rpm": 34.900511285051536,
+      "max_rpm": 35.079048546699596
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99448862662645,
+      "std_rpm": 0.12745719266716582,
+      "min_rpm": 34.630335892857396,
+      "max_rpm": 35.353162746920084
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99992683725049,
+      "std_rpm": 0.033294347447250766,
+      "min_rpm": 34.91621812628786,
+      "max_rpm": 35.06308898485429
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 35.00099413690246,
+      "std_rpm": 0.04004859564123562,
+      "min_rpm": 34.90263500877356,
+      "max_rpm": 35.085855438053876
+    },
+    {
+      "kp": 0.006,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99472979528231,
+      "std_rpm": 0.07049497577551919,
+      "min_rpm": 34.846790090431696,
+      "max_rpm": 35.31652469552441
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.992200430350714,
+      "std_rpm": 0.04799742241650048,
+      "min_rpm": 34.87371616828796,
+      "max_rpm": 35.116674319000325
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.98737694394375,
+      "std_rpm": 0.05532215972764752,
+      "min_rpm": 34.86104789492893,
+      "max_rpm": 35.12889946172164
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99727547824077,
+      "std_rpm": 0.0985307503667364,
+      "min_rpm": 34.76909644493131,
+      "max_rpm": 35.300473172007194
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.9932046882681,
+      "std_rpm": 0.04557188963395613,
+      "min_rpm": 34.8785385811574,
+      "max_rpm": 35.117355301328686
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99344933102289,
+      "std_rpm": 0.05049484264729735,
+      "min_rpm": 34.870450574150844,
+      "max_rpm": 35.11505599427807
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.995131390789716,
+      "std_rpm": 0.06588676043144316,
+      "min_rpm": 34.851275373634465,
+      "max_rpm": 35.21255981376224
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.9954100319217,
+      "std_rpm": 0.04849011323461264,
+      "min_rpm": 34.86771320882683,
+      "max_rpm": 35.112675250874155
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.9946632057229,
+      "std_rpm": 0.04615615718210427,
+      "min_rpm": 34.86360780242279,
+      "max_rpm": 35.11151359929994
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.03,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99188977023863,
+      "std_rpm": 0.0555755702324684,
+      "min_rpm": 34.859927585553514,
+      "max_rpm": 35.13876346103078
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.9913915481929,
+      "std_rpm": 0.045082147909115744,
+      "min_rpm": 34.89294934125998,
+      "max_rpm": 35.10358241010687
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.990556228846025,
+      "std_rpm": 0.05565670144803901,
+      "min_rpm": 34.83574668940654,
+      "max_rpm": 35.14136953686016
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.01,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.99758916457029,
+      "std_rpm": 0.19414372679916134,
+      "min_rpm": 34.48019694107699,
+      "max_rpm": 35.53080892563762
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99098474738392,
+      "std_rpm": 0.04446763455156135,
+      "min_rpm": 34.8964742056694,
+      "max_rpm": 35.11240474971883
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.99785381724508,
+      "std_rpm": 0.057969157363421266,
+      "min_rpm": 34.8462191418958,
+      "max_rpm": 35.15316894269248
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.015,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.9905155375065,
+      "std_rpm": 0.10694025658792328,
+      "min_rpm": 34.73471193793776,
+      "max_rpm": 35.32360208967498
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 1.0,
+      "mean_rpm": 34.99578870819035,
+      "std_rpm": 0.04037578091072189,
+      "min_rpm": 34.89129639016177,
+      "max_rpm": 35.08734911328841
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 2.0,
+      "mean_rpm": 34.996639630112256,
+      "std_rpm": 0.04490589386369797,
+      "min_rpm": 34.88166639675684,
+      "max_rpm": 35.10195175180822
+    },
+    {
+      "kp": 0.008,
+      "static_equivalent_a": 0.04,
+      "kinetic_equivalent_a": 0.02,
+      "speed_scale_rad_s": 4.0,
+      "mean_rpm": 34.9910057769823,
+      "std_rpm": 0.07091619815647683,
+      "min_rpm": 34.78485455083168,
+      "max_rpm": 35.159709849105404
+    }
+  ],
+  "assumptions": {
+    "ki_a_per_rad": 0.015,
+    "current_rate_a_per_s": 1.0,
+    "filter_s": 0.01,
+    "encoder_update_s": 0.001,
+    "nominal_inertia_kg_m2": 3.7e-06,
+    "nominal_torque_nm_per_a": 0.03675,
+    "viscous_nm_per_rad_s": 1e-05
+  },
+  "limitations": [
+    "Friction and current dynamics are assumed, not measured parameter estimates.",
+    "Discrete linear poles exclude active rate/amplitude constraints; the nonlinear sweep includes them.",
+    "These checks cannot certify hardware speed ripple or eliminate encoder/motor torque ripple."
+  ],
+  "summary": [
+    {
+      "kp": 0.003,
+      "linear_case_count": 18,
+      "all_linear_cases_stable": true,
+      "worst_spectral_radius": 0.9746869640077682,
+      "nonlinear_case_count": 18,
+      "nonlinear_std_exceeds_1rpm_count": 4,
+      "worst_nonlinear_std_rpm": 36.6058387434484
+    },
+    {
+      "kp": 0.006,
+      "linear_case_count": 18,
+      "all_linear_cases_stable": true,
+      "worst_spectral_radius": 0.9877467295717809,
+      "nonlinear_case_count": 18,
+      "nonlinear_std_exceeds_1rpm_count": 1,
+      "worst_nonlinear_std_rpm": 7.513426618741578
+    },
+    {
+      "kp": 0.008,
+      "linear_case_count": 18,
+      "all_linear_cases_stable": true,
+      "worst_spectral_radius": 0.9909044097101661,
+      "nonlinear_case_count": 18,
+      "nonlinear_std_exceeds_1rpm_count": 0,
+      "worst_nonlinear_std_rpm": 0.19414372679916134
+    }
+  ]
+}

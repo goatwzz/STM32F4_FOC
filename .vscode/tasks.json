@@ -1,0 +1,100 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Configure Debug",
+            "type": "process",
+            "command": "C:/Program Files/CMake/bin/cmake.exe",
+            "args": [
+                "--preset",
+                "DAPLinkDebug"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:/Users/zizhengwang/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin;E:/x86_64-8.1.0-release-posix-seh-rt_v6-rev0/mingw64/bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Debug",
+            "type": "process",
+            "command": "C:/Program Files/CMake/bin/cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "DAPLinkDebug"
+            ],
+            "options": {
+                "env": {
+                    "PATH": "C:/Users/zizhengwang/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin;E:/x86_64-8.1.0-release-posix-seh-rt_v6-rev0/mingw64/bin;${env:PATH}"
+                }
+            },
+            "dependsOn": "Configure Debug",
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash DAPLink OpenOCD",
+            "type": "process",
+            "command": "D:/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "args": [
+                "-s",
+                "D:/xpack-openocd-0.12.0-7/openocd/scripts",
+                "-f",
+                "interface/cmsis-dap.cfg",
+                "-f",
+                "target/stm32f4x.cfg",
+                "-c",
+                "gdb port disabled",
+                "-c",
+                "tcl port disabled",
+                "-c",
+                "telnet port disabled",
+                "-c",
+                "transport select swd",
+                "-c",
+                "adapter speed 100",
+                "-c",
+                "program D:/Stm32cubemx_projects/FOC_V1.0/build/DAPLinkDebug/FOC_V1.0.elf verify reset exit"
+            ],
+            "dependsOn": "Build Debug",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "Reset Run DAPLink OpenOCD",
+            "type": "process",
+            "command": "D:/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "args": [
+                "-s",
+                "D:/xpack-openocd-0.12.0-7/openocd/scripts",
+                "-f",
+                "interface/cmsis-dap.cfg",
+                "-f",
+                "target/stm32f4x.cfg",
+                "-c",
+                "gdb port disabled",
+                "-c",
+                "tcl port disabled",
+                "-c",
+                "telnet port disabled",
+                "-c",
+                "transport select swd",
+                "-c",
+                "adapter speed 100",
+                "-c",
+                "init",
+                "-c",
+                "reset run",
+                "-c",
+                "shutdown"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

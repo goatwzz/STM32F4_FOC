@@ -1,0 +1,70 @@
+{
+  "target_rpm_from_test_instruction": 35,
+  "target_is_not_transmitted_in_legacy_foc_frame": true,
+  "run_records": 194,
+  "run_observed_span_s": 19.300053654761903,
+  "excluded_startup_s": 2.0,
+  "analysis_records": 173,
+  "analysis_span_s": 17.200053773809522,
+  "observed_states": [
+    0,
+    1,
+    2
+  ],
+  "fault_states_observed": [],
+  "final_state": 0,
+  "adc_fault_codes_during_run": [
+    0
+  ],
+  "sample_rate_flags_during_run": [
+    1
+  ],
+  "max_encoder_gap_ms": 4,
+  "max_current_math_us": 11.648809523809524,
+  "max_adc_irq_us": 20.13095238095238,
+  "motors": [
+    {
+      "motor": 1,
+      "position_derived_mean_rpm": 34.884803823568205,
+      "mean_speed_error_rpm": -0.11519617643179458,
+      "displayed_rpm_mean": 34.202312138728324,
+      "displayed_rpm_min": 1,
+      "displayed_rpm_max": 70,
+      "displayed_rpm_std": 17.082919007641657,
+      "position_interval_rpm_min": 1.8138915003655325,
+      "position_interval_rpm_max": 70.71698218191379,
+      "position_interval_rpm_std": 15.590892468877511,
+      "id_mean_ma": 0.07514450867052024,
+      "id_rms_ma": 1.6394698142010118,
+      "iq_error_mean_ma": -0.023121387283236993,
+      "iq_error_rms_ma": 2.3556597691468264,
+      "iq_error_max_abs_ma": 8,
+      "iq_target_observed_max_slew_a_per_s": 0.20004763038818818
+    },
+    {
+      "motor": 2,
+      "position_derived_mean_rpm": 34.97363421176203,
+      "mean_speed_error_rpm": -0.026365788237967536,
+      "displayed_rpm_mean": 34.36416184971098,
+      "displayed_rpm_min": 0,
+      "displayed_rpm_max": 79,
+      "displayed_rpm_std": 19.921530717974836,
+      "position_interval_rpm_min": 0.3816811496115944,
+      "position_interval_rpm_max": 74.90492561127606,
+      "position_interval_rpm_std": 17.967828092854372,
+      "id_mean_ma": 0.06936416184971098,
+      "id_rms_ma": 1.5838783161061376,
+      "iq_error_mean_ma": 0.15028901734104047,
+      "iq_error_rms_ma": 2.002888088147118,
+      "iq_error_max_abs_ma": 7,
+      "iq_target_observed_max_slew_a_per_s": 0.2001477042403069
+    }
+  ],
+  "limitations": [
+    "Target speed comes from the test instruction, not a recorded command field.",
+    "The displayed RPM estimator differs from control-loop velocity feedback.",
+    "Approximately 10 Hz foc snapshots do not uniquely identify the origin of speed ripple.",
+    "Encoder-position-derived speed is an interval average, not an instantaneous physical measurement."
+  ],
+  "source_sha256": "45ffde81acd5afca3bde47a3c0c406fb3eb42d3185db637feeb8c43881a3f264"
+}

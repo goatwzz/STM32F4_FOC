@@ -1,0 +1,319 @@
+{
+  "timestamp_china": "2026-12-30T13:01:30.927928+08:00",
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "host_tests",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tests/run_host_tests.ps1"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/host_tests.log",
+      "assertions": 12944,
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "ui_render_tests",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tests/test_ui_render.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/ui_render_tests.log",
+      "assertions": 21377,
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "reference_equivalence",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tools/run_reference_audit.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/reference_equivalence.log",
+      "assertions": 29504,
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "uart_analysis_tests",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tests/test_uart_analysis.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/uart_analysis_tests.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "uart_trial_tests",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tests/test_foc_trial.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/uart_trial_tests.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "desktop_serial",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tests/test_demo_link.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/desktop_serial.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "axis_feedback",
+      "command": [
+        "E:\\anaconda3\\python.exe",
+        "tests/test_axis_feedback.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/axis_feedback.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "uart_capture_tests",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tests/test_uart_capture_state.ps1"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/uart_capture_tests.log",
+      "assertions": 10,
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "debug_clean",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/build_foc.ps1",
+        "-Preset",
+        "DAPLinkDebug",
+        "-Clean"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/debug_clean.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "debug_incremental",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/build_foc.ps1",
+        "-Preset",
+        "DAPLinkDebug"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/debug_incremental.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "release_clean",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tools/build_foc.ps1",
+        "-Preset",
+        "DAPLinkRelease",
+        "-Clean"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/release_clean.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "console_layout",
+      "command": [
+        "D:\\Stm32cubemx_projects\\FOC_V1.0\\build\\console-env\\Scripts\\python.exe",
+        "tests/test_console_layout.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/console_layout.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "knob_ui",
+      "command": [
+        "D:\\Stm32cubemx_projects\\FOC_V1.0\\build\\console-env\\Scripts\\python.exe",
+        "tests/test_knob_ui.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/knob_ui.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "recovery_ui",
+      "command": [
+        "D:\\Stm32cubemx_projects\\FOC_V1.0\\build\\console-env\\Scripts\\python.exe",
+        "tests/test_recovery_ui.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/recovery_ui.log",
+      "compiler_warning_count": 0
+    },
+    {
+      "check": "live_current_ui",
+      "command": [
+        "D:\\Stm32cubemx_projects\\FOC_V1.0\\build\\console-env\\Scripts\\python.exe",
+        "tests/test_live_current_ui.py"
+      ],
+      "exit_code": 0,
+      "log": "build/verification/live_current_ui.log",
+      "compiler_warning_count": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "build/DAPLinkDebug/FOC_V1.0.elf",
+      "bytes": 1709272,
+      "sha256": "06b4df7b8f0f8c525fe06da0f978365261ca3a6794106191c57b2d1721a436ae"
+    },
+    {
+      "path": "build/DAPLinkRelease/FOC_V1.0.elf",
+      "bytes": 194272,
+      "sha256": "7a6f3e1c2071f8e9cc8625d4bc9466467f7a3530a462eff275b6a21f696d021b"
+    }
+  ],
+  "qt_tests_included": true,
+  "source_sha256": {
+    "audit/ref_stubs/CurrentSense.h": "757ce7d63e1ccc2114f265c263f058834686bf67c6fa888705cf1c81af332ab0",
+    "audit/ref_stubs/lowpass_filter.h": "c08657cdf42790c57b09cda4b3c5d608a0d0a6d7e95df2eca3d4c6ea7f6b9ceb",
+    "audit/ref_stubs/pid.h": "9cfc3db2b0915c8dce0af8a9ff0e169b1513ca88f00517c2fb9cd55b5c1fd590",
+    "audit/reference/simplefoc_v2_2_1/BLDCDriver3PWM.cpp": "232cc10e14277c14b11c54cd93f38444617a400bad8311da8154b7fd113cc41a",
+    "audit/reference/simplefoc_v2_2_1/BLDCMotor.cpp": "545dcd139cccf0a50b5f3c05cefdf0f69017e298af9171f995f7bdb2593f260c",
+    "audit/reference/simplefoc_v2_2_1/CurrentSense.cpp": "ec406a129e74930bace5dcfd5cc0e4265cb4574d8c966e6aa96012e3af237bdb",
+    "audit/reference/simplefoc_v2_2_1/defaults.h": "989e0eec68c954a80c1159d64786348db1c4fd9aa1e263f1ac10351926bd0736",
+    "audit/reference/simplefoc_v2_2_1/FOCMotor.cpp": "4aac36558ac141ca7027f068ddb05285624cfa4b63b66822d733d86cf2ab7d77",
+    "audit/reference/simplefoc_v2_2_1/FOCMotor.h": "6c97cdab079b5edb9f979246bf2799d97bfa23ef4cd2578671789ff150774e3a",
+    "audit/reference/simplefoc_v2_2_1/InlineCurrentSense.cpp": "c31e6de6fdbe5126ca5c80941aaead6f09d53bc900ab69844345d3e2b6dfe0ce",
+    "audit/reference/simplefoc_v2_2_1/lowpass_filter.cpp": "26407c39f34b02811ef5158d0253553549a130e7e67a7cab04f7ce4e4898d1c5",
+    "audit/reference/simplefoc_v2_2_1/pid.cpp": "c269b8ac3202b4241ff0fda48afa5114ff64bf0285077526e1f5f1c442d19101",
+    "audit/test_reference_equivalence.cpp": "62e6d52e636c190085a20d8be66007fa575b5a4312d5ded4c3dac09b5f9f0901",
+    "CMakeLists.txt": "d22893b75eb82a5423eee04d32b473681837d66ce41cd276bab6535f16609c31",
+    "CMakePresets.json": "df847c548deb6fdfc6759172124a45f735ebb68f897e70390b2356522961413e",
+    "Core/Inc/board_demo.h": "32c0e447e0ff2be991fefe30fd343256951bf42ee0e7d4c3faa1b9a08c2d6851",
+    "Core/Inc/buzzer.h": "1e41f4b3f834dd9514b73fe07d1df9312dc312a8a520c209c265d3303dac9e37",
+    "Core/Inc/foc_config.h": "4584248596f294142c08d88be637eff1fea02fc574a30a60b89688ad739f7a28",
+    "Core/Inc/foc_current_sense.h": "46e7d455e37787283b5cb2e7d6c4b3f54745664c310e813b72e9b27da038f449",
+    "Core/Inc/foc_haptics.h": "9e3a22adfbeafe80ad9bc8f7bbec592a077bdf8d8c8dea5e9b8579f6462c25a3",
+    "Core/Inc/foc_math.h": "f4ebc105292624b4292c37f613653e4da2cad84575175342537b3627ab8cff75",
+    "Core/Inc/foc_trace.h": "cd07cc443ee973fba63177f739a6c2933eab49aa2540951796cb582f8ca54686",
+    "Core/Inc/foc_trial.h": "98b04998f0d3373029287cd72f6ccedb4ba0c32e1c3465f90fe0f70d0b8aa37f",
+    "Core/Inc/main.h": "e8596a202fa4f6a841409cfbe5d2af26a894c7be552c445061e3a56183a971c1",
+    "Core/Inc/motor_enable.h": "6310f9cdde7353bdbd8772cb7c483301f66092d84769858e7aa1d954bdcce6d8",
+    "Core/Inc/motor_pwm.h": "2f9383d1d8ead8d7a7e0b0205781203ce390b9ba5726103448918d2576154d55",
+    "Core/Inc/motor_safety.h": "58c526eb6fc2de517f195d94b7f6622317b0ca9e389b759505349a708bb80a63",
+    "Core/Inc/motor_ui.h": "329d2762c0dc2a728ab2b749d855afbb97c8411ae696633a16b2527f5b141054",
+    "Core/Inc/mt6816.h": "f51e7c914e87b78825da2aeb32648f060fc6f734ada088a95252cb36f990000f",
+    "Core/Inc/open_loop_motor.h": "c855d54b6371da202d7dfc84f891d7c983446219db048670ebcf0017fd1501ed",
+    "Core/Inc/st7789.h": "8c337d8cf3e07e64f9c000ec48066306cbd3cc75856de27037215d471fbe0440",
+    "Core/Inc/stm32f4xx_hal_conf.h": "2c30138c696f68ceea86933bff243ccf1daa529aad2c3a6d303831a745ea7b25",
+    "Core/Inc/stm32f4xx_it.h": "e547b42251f95e8b77d3cce3a74192977e64325cf44629672098ba1fd190d03b",
+    "Core/Inc/torque_control.h": "0277ae0f996ae7366f80d4715767a83b4b149d69bb9dd285864918b3d2b4c5fb",
+    "Core/Inc/w25q32.h": "52bc6e0478c38b1e6a0232630175c2d96e3a4c519cb074df1056e4eeef1f0261",
+    "Core/Inc/ws2812.h": "c86dc1f502c2357c03cfbc6f102c8a51b1946c00320d4e582aea61aa6772a150",
+    "Core/Src/board_demo.c": "336e6f2d3a70fa6d11aba092fa1d188081a19eaa7c823793f2135156e2415a48",
+    "Core/Src/buzzer.c": "1009be061c15d0fe5a865fff4f659275805e28f5b559f65e9ef7310c46d147a1",
+    "Core/Src/foc_haptics.c": "5bbe935d2ae5874cc39cd00e7564b74dea1f29372d60e78331c218794b5c6085",
+    "Core/Src/foc_math.c": "b51cb9c78217c1f1f93ac69e4ba94cb9865cac794d0967de7ce8e9aaf4e6b2cb",
+    "Core/Src/foc_trace.c": "b865940e6cd8982a8557995094200c63f4364a1b387ecc54bf9146a7cf6fb8b9",
+    "Core/Src/foc_trial.c": "e21954e3130ccc83b7f4c20f4654f71a26aeb74c34957e22aa2eb1afe8a05f97",
+    "Core/Src/main.c": "5bf290e6258b62af42b302d61319a13e77c786319bf23a756542b943972d6a8d",
+    "Core/Src/motor_ui.c": "9f78b884921785bedd1a6faba880ea72bf765a1fcf8d9242fbae8a308064dd6a",
+    "Core/Src/mt6816.c": "087d5c86b151bc760efd2b498b472a80256f5bd7199080fd7dba0290e45bb216",
+    "Core/Src/open_loop_motor.c": "f0525d2fba96c84a745b3da3fe62507672ee013c443826962f904e25a528cf6b",
+    "Core/Src/st7789.c": "1dad7c82ab9408bf5ae835c1c5461afcc262bffd70ecae30441f096815a88c03",
+    "Core/Src/stm32f4xx_hal_msp.c": "4e9a7fe525d0b705c18b6d9667c46fb6039a337e99530a8c5b47fdf74d8b64ac",
+    "Core/Src/stm32f4xx_it.c": "d46ae5576931f6d8973945639c859689a2b1c16360a5f5de87a1183989bd9acd",
+    "Core/Src/syscalls.c": "03c06c72eafb44b499814cf9234aba57dd830f345d9b8779b5d7090e78517600",
+    "Core/Src/sysmem.c": "ad20f7b1fa1e7c73330727747222cf2ffa3245ebf035230ee9a157545e79df95",
+    "Core/Src/system_stm32f4xx.c": "a31929eab936ac98db060c18917118acf79dc96e1f03ed4b57d614535dd06d70",
+    "Core/Src/torque_control.c": "b7509f9f2466080469417564ad4ae7b6486adadd04113046c44959f629eadc3b",
+    "Core/Src/w25q32.c": "342e5fdd94d3eb0636f53c65da4851f785d44bc7bce80fa78e77cd073a4bc9dc",
+    "Core/Src/ws2812.c": "e979b92b2f6477e59371ca44be6ca55beba1cd808e8f7bb8f26aed915040a0b5",
+    "docs/measurements/uart1_20261110_094139_509_COM24.txt": "ce057f5bace9b39186176f85f4e3ec2151a4b07167ae930cbdf580955ff3c990",
+    "docs/measurements/uart1_20261111_094845_507_COM24.txt": "cb4d1d252fefc7dc4ee24b940e01fba919d008e3f6f7617be82a3686188b7c41",
+    "docs/measurements/uart1_20261111_101245_368_COM24.txt": "d0b0536317ff9b89e2511f3bb4653e19e1054f056ad47c797f4e57e8308e660c",
+    "docs/measurements/uart1_20261111_115125_098_COM24.txt": "18bfdd4d9120cc97d4f1241c4fafa0ae87ac267113c9aef768eb050b54e43bc2",
+    "docs/measurements/uart1_20261111_121854_165_COM24.txt": "46c4d8f33a3c06d2ff06b4c62c6c0c4be2af80ad572c7523b85d3179298df29a",
+    "docs/measurements/uart1_20261111_124435_602_COM24.txt": "b7fa27104bb99bbe93d5ff134e1b9696b98aaf5267e395e44654676286e58282",
+    "docs/measurements/uart1_20261111_163725_293_COM24.txt": "44ea5259e63afe610347fe88206afe7d41c7ea7618b8b45a7a6ca8760e8e65c5",
+    "docs/measurements/uart1_current_failure_20261110.txt": "896b2de6597cffbcc717c298a8a6ed182fcc254258411125951e9b702a6778bd",
+    "FOC_V1.0.ioc": "bfc231cae1ad3b2d81a5a02876a853d9ac2958aacf701f66d049e2247a23a1be",
+    "tests/fixtures/current_mapping_capture.h": "588df427c86fd3971301eecf0de83d9e3078ded74ad584d6441960b0d6e9f84a",
+    "tests/foc_hal_mock.h": "357d3680d5ce75d2df830a250dace0a6ffea69689c05a6adb9b2873f75907c43",
+    "tests/replay_knob.c": "8dcb93e562f2709022a1482126fc0f6957caee457c4690ed53cd1b2c34dbdda7",
+    "tests/replay_knob.ps1": "0039c08ccb5f16c2a41d512faff5100496b3452026a13a6e8105d8911595ead0",
+    "tests/run_blocked_stress.ps1": "745e7eec16c52ba95efc44d1a78cd4394a1ab007c66b25bf133ae0b8f28bfbb6",
+    "tests/run_host_tests.ps1": "74158c68c1409bccd21ed1cd94afdd6d8ea9b63ac5533b5f9a27c4a41b75259c",
+    "tests/stress_blocked.c": "2f70c49555725aa2bf7963e68de7bd3224487de4768b17f40d0b5ea227f5e55a",
+    "tests/test_axis_feedback.py": "ff39b6ae1dfcdff62e092b555d9855ccb1d874cdb20422cdd32cab5de119f886",
+    "tests/test_console_layout.py": "1091daf6f620f9eaff073d6914b021ad08aca042cc2cf6a30d8d179d1f2e0d89",
+    "tests/test_demo_link.py": "4850727ea2cbd1643835d2812b5e015bdd072ab4017b2d351c845637092b127c",
+    "tests/test_foc.c": "1c2a947d5721d7ad3894aaad56502e77dff0b8ccb279b11a49df0a03afe0c4a5",
+    "tests/test_foc_trial.py": "6999c870ac220f408186fdaf8466a6bfb97ba97754e60628e0968dd377795273",
+    "tests/test_knob_ui.py": "5bb06eba6f8e6e2766b9f2e74e92599472f7c3a91ab242bef421ec6a4300e3e0",
+    "tests/test_live_current_ui.py": "1a386c3944cdc7710752f8157d3c176868913a44c584cdc760e5f25290a3dced",
+    "tests/test_recovery_ui.py": "cf35b601292ff7a9127fd192ca10cbffc061b3e0cc84d7879fa7c43cc0430338",
+    "tests/test_uart_analysis.py": "d9d9fff4ef963ae0cbfe4e64aa30c9e48daf9f50e5206bdd295a3c3541747cdc",
+    "tests/test_uart_capture_state.ps1": "ee00eb8d1d32f5585984e5f80687930cbea51c5a9a4e307b37ec62ad6e1c1563",
+    "tests/test_ui_render.py": "4b5883a2fb581699668992ea2081b08b19cacf8f14906e9cd9920e6fcc0a3b63",
+    "tools/analyze_combined_foc_test.py": "0101485135942fd9d8b5a665d56a9447b5c7bf3e1f518293d1730cc179abf1c8",
+    "tools/analyze_current_loop.py": "ea9cdaa460c3037e500e9924af1c4dfc3355abf1d98c246f15b78604b2a2b9a0",
+    "tools/analyze_motor_assignment.py": "edb98422322d0a15b5e91b5fc5c13f72e2b5473e33146c32ec5cf7bf39933795",
+    "tools/analyze_outer_speed.py": "881bae63d181b8475bf7dfc246ab0ef6e1b5f2a31e2e9ab799ed2025f2bec308",
+    "tools/analyze_speed_gain.py": "f6140bd05ae3387f350bb038efd8bc9eb5e633d1e473fdc9e69641efc8af2fe2",
+    "tools/analyze_speed_run.py": "5703df9cf2a6afaac4bcdd743673ee4cfadb5530e233dae5dd3dcfbce84750a1",
+    "tools/analyze_uart_capture.py": "311c4581933c7990d70ca0c4c0c36ac6a894ca2009e4843a9a0fb500b6d3b7c1",
+    "tools/axis_feedback.py": "5fc2ab6d56c8e59fb63a42e13596ddc8257b1b301c1a2fcd979fd4b54d0a9929",
+    "tools/bench_foc.py": "f36672cabeacc76655b29c77e5b02aa1ce2256520c320ae20026624e7279fe6b",
+    "tools/bench_ripple.py": "0bc97fbb38028ec03f5b3a9c490e91db5ff2972417c83e81d756453d4300ffae",
+    "tools/build_console.ps1": "31c60b6cbfeaf4b1541bb99f11a9eaa434a6677572eb7c7fbd1af30252b05b0a",
+    "tools/build_foc.ps1": "b3bfde54a445dcc3b45bd2b982047cac149f83a0cebc35264052b145a5de65e5",
+    "tools/capture_uart1.ps1": "467e0dcb338c3a83b0561e9e6d18dd0331d09a111b8aa1eadb860f5932c173bc",
+    "tools/check_absolute_home.py": "e0f3115c9d5b4fde96ea9367fcabd3b3edf506b0f598ed595cb311be5ea7c68d",
+    "tools/check_current_live.py": "65f2576d0383b90a274e605e5bb808dca432d0fc48f6372fb73de827c4ea342c",
+    "tools/check_demo.py": "1414ac89596a324c4129e61d1e8ac8e5188fe4fc965f31c7a160b1a504015e69",
+    "tools/check_haptic_ui.py": "b6d0109b8767557779d0b4bb6203e1e3a29b717fc35c75e7823ab160ccc61766",
+    "tools/check_knob.py": "a398cfc6ed36a821b344c6693f1d4874ea35613f13364b9d49a7787b5546b8fd",
+    "tools/check_knob_motion.py": "cb52af7d3e2e19d218b2a276c6acc46016201405a6847103d1d5f0f3d5073128",
+    "tools/check_knob_release.py": "ab2ef5b4b4d8f291e779fdd5b590ca65933e6bbb2013969ae6554ff2f64d09d5",
+    "tools/check_range_ui.py": "6560f40e2b06ddd1b8babc6d01cce3ebf41386264a7088d59a08a77c8a7fc6da",
+    "tools/check_recovery_ui.py": "4f2273d1cadae2a6e82721a9a48eb6643125cfcb14388a416cff3c52ac0ccd20",
+    "tools/demo_link.py": "43772489f7a0f18ce363a1bc2a35e25784fd3e42e2a67d4c74af8f9829fe9316",
+    "tools/foc_console.py": "fa7afcd62bd13f5c09f0d09f6461208842f4f85a5466d2365831564793788f6a",
+    "tools/foc_trial.py": "f58e1f49480ce4ddab2737826628343e9d0916f7a80035ccde8face40d3c54ce",
+    "tools/foc_widgets.py": "cbaf6c25a4f71e4647ffeb01255bb2690db1eb0835d6371e850744b28d3ba433",
+    "tools/live_console.py": "eccc9af2accdceefdd7371ed79f16048f050f6614e72db7861830eabfee409f7",
+    "tools/run_reference_audit.py": "feb759d4cd49a2aad33839749a578a8218f37e79bfa93282c9636f09395305ad",
+    "tools/score_bench.py": "a5a0940ff1059653907a53b033fa806ffa9e2af580437ce346811810a0748256",
+    "tools/speed_acceptance.py": "d5ad5c953a5530648830c25c1ffe2651ab42c5de94f4b19aed8d48f7696b78b1",
+    "tools/stress_haptics.py": "76a0e2b1d5413fcd7e1e6f2b237a5f7c7cecc95fe0561440e27d38ddd28f871f",
+    "tools/uart_capture_state.ps1": "5dcffab94ab72ecc79a0fb64c7a4395123ac3f22616aa069e3d80800392d053b",
+    "tools/verify_foc.py": "558be1079e98bec58cb1df974870d20e24c55e47cee507231b36c4a35939dbd2"
+  },
+  "hardware_validation": "SOFTWARE CHECKS ONLY: this script does not flash, reset or measure the board. See docs/PHASE_FAIL_DEBUG.md for user-reported hardware status."
+}

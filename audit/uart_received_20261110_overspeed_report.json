@@ -1,0 +1,63 @@
+{
+  "bus_v": 12.8,
+  "foc_records": 64,
+  "running_records": 30,
+  "last_state": 6,
+  "alignment": [
+    0,
+    1,
+    135,
+    -67,
+    135,
+    0,
+    2001,
+    -7062,
+    1,
+    131,
+    -71,
+    131,
+    -6,
+    2001,
+    7081
+  ],
+  "travel": [
+    0,
+    3,
+    7022,
+    -7062,
+    6960,
+    7022,
+    7081,
+    6941
+  ],
+  "malformed_records": [],
+  "running_current_ma": {
+    "id1": {
+      "min": -265,
+      "mean": -251.9,
+      "max": -234
+    },
+    "iq1": {
+      "min": -126,
+      "mean": -22.7,
+      "max": 75
+    },
+    "id2": {
+      "min": -268,
+      "mean": -246.53333333333333,
+      "max": -214
+    },
+    "iq2": {
+      "min": -82,
+      "mean": -3.066666666666667,
+      "max": 125
+    }
+  },
+  "trace": [],
+  "limitations": [
+    "CCR fields are commanded preloads, not physical PWM measurements.",
+    "Slow foc snapshots cannot prove fast-loop stability or identify its failure cause.",
+    "Voltage/current sign statistics alone do not establish plant polarity during transients."
+  ],
+  "fast_data_available": false
+}

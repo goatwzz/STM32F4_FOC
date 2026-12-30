@@ -1,0 +1,40 @@
+# Build outputs & virtual environments
+build/
+mx.scratch
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.exe
+
+# Local backups & release bundles (distributed via GitHub Releases)
+backups/
+delivery/
+desktop/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.spec
+
+# Large raw UART capture logs (keep only the 8 verification fixtures)
+docs/measurements/*
+!docs/measurements/uart1_current_failure_20261110.txt
+!docs/measurements/uart1_20261110_094139_509_COM24.txt
+!docs/measurements/uart1_20261111_094845_507_COM24.txt
+!docs/measurements/uart1_20261111_101245_368_COM24.txt
+!docs/measurements/uart1_20261111_115125_098_COM24.txt
+!docs/measurements/uart1_20261111_121854_165_COM24.txt
+!docs/measurements/uart1_20261111_124435_602_COM24.txt
+!docs/measurements/uart1_20261111_163725_293_COM24.txt
+
+# Large third-party reference PDFs
+audit/reference/RM0090.pdf
+
+# IDE / OS metadata
+.clangd
+.DS_Store
+Thumbs.db
+!.settings

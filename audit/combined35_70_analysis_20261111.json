@@ -1,0 +1,279 @@
+{
+  "capture": "docs/measurements/uart1_20261111_163725_293_COM24.txt",
+  "capture_sha256": "44ea5259e63afe610347fe88206afe7d41c7ea7618b8b45a7a6ca8760e8e65c5",
+  "reference_capture": "docs/measurements/uart1_20261111_151204_638_COM24.txt",
+  "reference_sha256": "c65e50d31c80d63a2d338368f381a083a429d18f934d3b0ba7b55683ac35ac66",
+  "analysis_script_sha256": "0101485135942fd9d8b5a665d56a9447b5c7bf3e1f518293d1730cc179abf1c8",
+  "openloop": {
+    "records": 100,
+    "observed_span_s": 9.899992297619047,
+    "excluded_startup_s": 2.0,
+    "analysis_records": 80,
+    "target_rpm_from_test_instruction": 35.0,
+    "target_recorded_in_telemetry": false,
+    "stop_observed_after_segment": true,
+    "motors": [
+      {
+        "motor": 1,
+        "display_mean_rpm": 34.0,
+        "display_std_rpm": 4.511097427455985,
+        "display_min_rpm": 26,
+        "display_max_rpm": 43
+      },
+      {
+        "motor": 2,
+        "display_mean_rpm": 34.025,
+        "display_std_rpm": 4.358827250534254,
+        "display_min_rpm": 23,
+        "display_max_rpm": 44
+      }
+    ]
+  },
+  "closedloop": {
+    "target_is_not_transmitted_in_legacy_foc_frame": true,
+    "run_records": 283,
+    "run_observed_span_s": 28.19998411904762,
+    "excluded_startup_s": 2.0,
+    "analysis_records": 262,
+    "analysis_span_s": 26.100034226190477,
+    "observed_states": [
+      0,
+      1,
+      2
+    ],
+    "fault_states_observed": [],
+    "final_state": 0,
+    "adc_fault_codes_during_run": [
+      0
+    ],
+    "sample_rate_flags_during_run": [
+      1
+    ],
+    "max_encoder_gap_ms": 4,
+    "max_current_math_us": 12.077380952380953,
+    "max_adc_irq_us": 20.333333333333332,
+    "motors": [
+      {
+        "motor": 1,
+        "position_derived_mean_rpm": 69.96881171090405,
+        "mean_speed_error_rpm": -0.03118828909595095,
+        "displayed_rpm_mean": 68.90839694656489,
+        "displayed_rpm_min": 55,
+        "displayed_rpm_max": 82,
+        "displayed_rpm_std": 6.018990787663278,
+        "position_interval_rpm_min": 64.50535536863987,
+        "position_interval_rpm_max": 75.32423125202399,
+        "position_interval_rpm_std": 2.5615383311817648,
+        "id_mean_ma": 0.04580152671755725,
+        "id_rms_ma": 1.7777247659611009,
+        "iq_error_mean_ma": 0.12213740458015267,
+        "iq_error_rms_ma": 3.9326389174397685,
+        "iq_error_max_abs_ma": 11,
+        "iq_target_observed_max_slew_a_per_s": 0.2600619195046435
+      },
+      {
+        "motor": 2,
+        "position_derived_mean_rpm": 70.01271646521705,
+        "mean_speed_error_rpm": 0.012716465217053496,
+        "displayed_rpm_mean": 68.90839694656489,
+        "displayed_rpm_min": 56,
+        "displayed_rpm_max": 79,
+        "displayed_rpm_std": 5.049299523151157,
+        "position_interval_rpm_min": 64.28207127557255,
+        "position_interval_rpm_max": 74.61866474906736,
+        "position_interval_rpm_std": 2.1197672239254954,
+        "id_mean_ma": -0.11068702290076336,
+        "id_rms_ma": 1.964377414336206,
+        "iq_error_mean_ma": -0.08778625954198473,
+        "iq_error_rms_ma": 3.865585090462122,
+        "iq_error_max_abs_ma": 9,
+        "iq_target_observed_max_slew_a_per_s": 0.22993980504389408
+      }
+    ],
+    "limitations": [
+      "Target comes from recorded RUN speed_diag, not the legacy foc row.",
+      "The displayed RPM estimator differs from control-loop velocity feedback.",
+      "Approximately 10 Hz foc snapshots do not uniquely identify the origin of speed ripple.",
+      "Encoder-position-derived speed is an interval average, not an instantaneous physical measurement."
+    ],
+    "target_rpm_from_speed_diag": 70.0
+  },
+  "alignment_display_current_fit": [
+    {
+      "motor": 1,
+      "records": 40,
+      "current_field_order": [
+        "mapped A",
+        "mapped B"
+      ],
+      "amplitude_ma": [
+        132.1322927984871,
+        134.0250672389633
+      ],
+      "amplitude_ratio_b_over_a": 1.0143248436880061,
+      "b_relative_phase_deg": 121.31486326147518,
+      "phase_convention": "I = offset + a*cos(wt) + b*sin(wt); atan2(b,a)",
+      "fit_r_squared": [
+        0.9941947056191145,
+        0.9956509077756235
+      ]
+    },
+    {
+      "motor": 2,
+      "records": 40,
+      "current_field_order": [
+        "mapped A",
+        "mapped B"
+      ],
+      "amplitude_ma": [
+        129.83111529823788,
+        123.68710114841588
+      ],
+      "amplitude_ratio_b_over_a": 0.95267687460199,
+      "b_relative_phase_deg": 120.40776877532869,
+      "phase_convention": "I = offset + a*cos(wt) + b*sin(wt); atan2(b,a)",
+      "fit_r_squared": [
+        0.9957580949099158,
+        0.9947954283959317
+      ]
+    }
+  ],
+  "phase_frequency_reference": [
+    {
+      "motor": 1,
+      "target_rpm": 35.0,
+      "frequency_resolution_hz": 0.9767967773931427,
+      "twice_electrical_frequency_hz_from_target": 8.166666666666668,
+      "top_frequencies_hz": [
+        7.814374219145142,
+        6.837577441751999,
+        8.791170996538284,
+        15.628748438290284
+      ],
+      "harmonics": [
+        {
+          "electrical_angle_order": 1,
+          "fit_r_squared": 0.00017220678086404817,
+          "heldout_r_squared": -0.007309313498707448,
+          "amplitude_rpm": 0.22166325871106862
+        },
+        {
+          "electrical_angle_order": 2,
+          "fit_r_squared": 0.4902409747230352,
+          "heldout_r_squared": 0.4919939618557305,
+          "amplitude_rpm": 12.43351649140738
+        },
+        {
+          "electrical_angle_order": 6,
+          "fit_r_squared": 0.0881512493935015,
+          "heldout_r_squared": 0.08410368762002884,
+          "amplitude_rpm": 5.060932843324615
+        }
+      ]
+    },
+    {
+      "motor": 2,
+      "target_rpm": 35.0,
+      "frequency_resolution_hz": 0.9767967318693769,
+      "twice_electrical_frequency_hz_from_target": 8.166666666666668,
+      "top_frequencies_hz": [
+        8.791170586824393,
+        7.814373854955015,
+        5.860780391216261,
+        9.767967318693769
+      ],
+      "harmonics": [
+        {
+          "electrical_angle_order": 1,
+          "fit_r_squared": 0.003427233676993935,
+          "heldout_r_squared": -0.01832712449222651,
+          "amplitude_rpm": 1.4561519738908597
+        },
+        {
+          "electrical_angle_order": 2,
+          "fit_r_squared": 0.5348888025944747,
+          "heldout_r_squared": 0.5287002912504859,
+          "amplitude_rpm": 15.825214254029625
+        },
+        {
+          "electrical_angle_order": 6,
+          "fit_r_squared": 0.0630185957429148,
+          "heldout_r_squared": 0.011411139252217928,
+          "amplitude_rpm": 5.235323295953952
+        }
+      ]
+    }
+  ],
+  "phase_frequency_current": [
+    {
+      "motor": 1,
+      "target_rpm": 70.0,
+      "frequency_resolution_hz": 0.976793249313858,
+      "twice_electrical_frequency_hz_from_target": 16.333333333333336,
+      "top_frequencies_hz": [
+        9.76793249313858,
+        8.791139243824722,
+        16.605485238335586,
+        15.628691989021728
+      ],
+      "harmonics": [
+        {
+          "electrical_angle_order": 1,
+          "fit_r_squared": 0.05415740690012982,
+          "heldout_r_squared": -0.23615751101241145,
+          "amplitude_rpm": 3.39414366895745
+        },
+        {
+          "electrical_angle_order": 2,
+          "fit_r_squared": 0.26830770618722855,
+          "heldout_r_squared": 0.2782931531126771,
+          "amplitude_rpm": 8.053564619780355
+        },
+        {
+          "electrical_angle_order": 6,
+          "fit_r_squared": 0.0035916488649597733,
+          "heldout_r_squared": 0.002696766177674781,
+          "amplitude_rpm": 0.9199583798498832
+        }
+      ]
+    },
+    {
+      "motor": 2,
+      "target_rpm": 70.0,
+      "frequency_resolution_hz": 0.9767915080454108,
+      "twice_electrical_frequency_hz_from_target": 16.333333333333336,
+      "top_frequencies_hz": [
+        16.605455636771985,
+        15.628664128726573,
+        8.791123572408697,
+        9.767915080454108
+      ],
+      "harmonics": [
+        {
+          "electrical_angle_order": 1,
+          "fit_r_squared": 0.016019049382971162,
+          "heldout_r_squared": -0.1643197711575357,
+          "amplitude_rpm": 1.7555159071133462
+        },
+        {
+          "electrical_angle_order": 2,
+          "fit_r_squared": 0.4876342052163427,
+          "heldout_r_squared": 0.4525183754449482,
+          "amplitude_rpm": 9.845040402985452
+        },
+        {
+          "electrical_angle_order": 6,
+          "fit_r_squared": 0.003579940474300214,
+          "heldout_r_squared": 0.001430764433555498,
+          "amplitude_rpm": 0.8299176267941659
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Open-loop integer display velocity differs from control feedback.",
+    "The angle and velocity share one encoder; phase correlation cannot distinguish torque ripple from sensor errors.",
+    "Only ~1.02 seconds of fast data is retained. Both speed-dependent and near-fixed-frequency components exist.",
+    "Mapped display-filtered sweep currents cannot independently identify amplifier gains versus winding imbalance."
+  ]
+}

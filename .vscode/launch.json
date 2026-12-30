@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "DAPLink OpenOCD: Debug FOC_V1.0",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "serverpath": "D:/xpack-openocd-0.12.0-7/bin/openocd.exe",
+            "searchDir": [
+                "D:/xpack-openocd-0.12.0-7/openocd/scripts"
+            ],
+            "armToolchainPath": "C:/Users/zizhengwang/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin",
+            "gdbPath": "C:/Users/zizhengwang/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb.exe",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/DAPLinkDebug/FOC_V1.0.elf",
+            "device": "STM32F407VE",
+            "configFiles": [
+                "interface/cmsis-dap.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "loadFiles": [
+                "${workspaceFolder}/build/DAPLinkDebug/FOC_V1.0.elf"
+            ],
+            "preLaunchTask": "Build Debug",
+            "postLaunchCommands": [
+                "monitor reset halt",
+                "load",
+                "monitor reset halt"
+            ],
+            "postRestartCommands": [
+                "monitor reset halt"
+            ],
+            "postDebugTask": "Reset Run DAPLink OpenOCD"
+        }
+    ]
+}

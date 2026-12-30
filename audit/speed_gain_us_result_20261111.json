@@ -1,0 +1,334 @@
+{
+  "source": "docs/measurements/uart1_20261111_124435_602_COM24.txt",
+  "source_sha256": "b7fa27104bb99bbe93d5ff134e1b9696b98aaf5267e395e44654676286e58282",
+  "firmware_tags": [
+    "speed-gain-us-20261111"
+  ],
+  "speed_config": [
+    8000,
+    15000,
+    1000,
+    10000,
+    5000
+  ],
+  "recorded_requested_rpm": [
+    35.0
+  ],
+  "performance": {
+    "target_rpm_from_test_instruction": 35.0,
+    "target_is_not_transmitted_in_legacy_foc_frame": true,
+    "run_records": 227,
+    "run_observed_span_s": 22.600017761904763,
+    "excluded_startup_s": 2.0,
+    "analysis_records": 206,
+    "analysis_span_s": 20.50006786904762,
+    "observed_states": [
+      0,
+      1,
+      2
+    ],
+    "fault_states_observed": [],
+    "final_state": 0,
+    "adc_fault_codes_during_run": [
+      0
+    ],
+    "sample_rate_flags_during_run": [
+      1
+    ],
+    "max_encoder_gap_ms": 4,
+    "max_current_math_us": 12.386904761904763,
+    "max_adc_irq_us": 20.464285714285715,
+    "motors": [
+      {
+        "motor": 1,
+        "position_derived_mean_rpm": 34.955433789343154,
+        "mean_speed_error_rpm": -0.044566210656846295,
+        "displayed_rpm_mean": 34.1747572815534,
+        "displayed_rpm_min": 12,
+        "displayed_rpm_max": 52,
+        "displayed_rpm_std": 8.918647623183947,
+        "position_interval_rpm_min": 21.491034230317716,
+        "position_interval_rpm_max": 44.17959306754166,
+        "position_interval_rpm_std": 5.343606667916301,
+        "id_mean_ma": -0.28640776699029125,
+        "id_rms_ma": 1.6235523798439913,
+        "iq_error_mean_ma": 0.038834951456310676,
+        "iq_error_rms_ma": 2.710998812819142,
+        "iq_error_max_abs_ma": 7,
+        "iq_target_observed_max_slew_a_per_s": 0.41989007877580287
+      },
+      {
+        "motor": 2,
+        "position_derived_mean_rpm": 34.95450215373624,
+        "mean_speed_error_rpm": -0.04549784626375697,
+        "displayed_rpm_mean": 34.12135922330097,
+        "displayed_rpm_min": 13,
+        "displayed_rpm_max": 57,
+        "displayed_rpm_std": 10.65568038025279,
+        "position_interval_rpm_min": 17.45319471525273,
+        "position_interval_rpm_max": 43.5769511823685,
+        "position_interval_rpm_std": 5.767636634201076,
+        "id_mean_ma": -0.11650485436893204,
+        "id_rms_ma": 1.792649500881226,
+        "iq_error_mean_ma": 0.09223300970873786,
+        "iq_error_rms_ma": 2.6041415856397387,
+        "iq_error_max_abs_ma": 8,
+        "iq_target_observed_max_slew_a_per_s": 0.3898979302918169
+      }
+    ],
+    "limitations": [
+      "Target speed comes from the test instruction, not a recorded command field.",
+      "The displayed RPM estimator differs from control-loop velocity feedback.",
+      "Approximately 10 Hz foc snapshots do not uniquely identify the origin of speed ripple.",
+      "Encoder-position-derived speed is an interval average, not an instantaneous physical measurement."
+    ]
+  },
+  "malformed_records": [
+    "align_diag"
+  ],
+  "trailing_incomplete_line": null,
+  "motors": [
+    {
+      "motor": 1,
+      "trace": {
+        "kind": "outer_trace",
+        "generation": 1,
+        "motor": 1,
+        "records": 512,
+        "complete": true,
+        "stop_state": 0,
+        "interval_us": {
+          "min": 1998.0119047619048,
+          "mean": 1999.5239493057497,
+          "max": 2001.5
+        },
+        "currents_ma": {
+          "ia": {
+            "min": -27,
+            "mean": -0.041015625,
+            "max": 25
+          },
+          "ib": {
+            "min": -63,
+            "mean": -1.501953125,
+            "max": 48
+          },
+          "id": {
+            "min": -6,
+            "mean": -0.0078125,
+            "max": 7
+          },
+          "iq": {
+            "min": -53,
+            "mean": -19.3203125,
+            "max": 3
+          },
+          "iq_target": {
+            "min": -46,
+            "mean": -19.458984375,
+            "max": 3
+          }
+        },
+        "ud_v": {
+          "min": -0.07226880000000001,
+          "mean": -0.0063422750000000005,
+          "max": 0.0486272
+        },
+        "uq_v": {
+          "min": -0.337152,
+          "mean": -0.24045327500000002,
+          "max": -0.0692608
+        },
+        "max_command_line_error_duty": null,
+        "iq_tracking_error_rms_ma": 2.741820221130481,
+        "large_id_records": 0,
+        "ud_opposes_large_id_fraction": null,
+        "speed": {
+          "control_rpm": {
+            "min": 1.537436750267709,
+            "mean": 34.215726496932255,
+            "max": 63.120850430245696
+          },
+          "command_rpm": {
+            "min": 34.99817198590779,
+            "mean": 34.99817198590779,
+            "max": 34.99817198590779
+          },
+          "speed_error_rms_rpm": 14.898319565633486,
+          "pi_request_electrical_ma": {
+            "min": -48,
+            "mean": -20.388671875,
+            "max": 3
+          },
+          "request_minus_target_rms_ma": 3.914117077962794,
+          "encoder_processing_interval_us": {
+            "min": 651,
+            "mean": 1000.0234375,
+            "max": 2653
+          }
+        }
+      },
+      "span_s": 1.0217567380952381,
+      "gap_max_ma": 17,
+      "gap_exceeds_2ma_fraction": 0.150390625,
+      "recorded_rate_a_per_s": 1.0,
+      "fixed_request_time_to_close_max_gap_at_recorded_rate_ms": 17.0,
+      "fixed_request_replays": [
+        {
+          "rate_a_per_s": 0.2,
+          "request_gap_rms_ma": 12.475554209581093,
+          "request_gap_max_ma": 33.39809523809523,
+          "difference_from_recorded_target_rms_ma": 10.443379792099387
+        },
+        {
+          "rate_a_per_s": 0.5,
+          "request_gap_rms_ma": 9.804024786766321,
+          "request_gap_max_ma": 33.00329166666661,
+          "difference_from_recorded_target_rms_ma": 6.97365244701943
+        },
+        {
+          "rate_a_per_s": 1.0,
+          "request_gap_rms_ma": 4.7759410363130455,
+          "request_gap_max_ma": 21.003845238095256,
+          "difference_from_recorded_target_rms_ma": 1.4777105289395958
+        },
+        {
+          "rate_a_per_s": 2.0,
+          "request_gap_rms_ma": 1.0893168435059526,
+          "request_gap_max_ma": 7.002904761904776,
+          "difference_from_recorded_target_rms_ma": 3.462942552018651
+        },
+        {
+          "rate_a_per_s": 1000.0,
+          "request_gap_rms_ma": 0.0,
+          "request_gap_max_ma": 0.0,
+          "difference_from_recorded_target_rms_ma": 3.914117077962794
+        }
+      ]
+    },
+    {
+      "motor": 2,
+      "trace": {
+        "kind": "outer_trace",
+        "generation": 1,
+        "motor": 2,
+        "records": 512,
+        "complete": true,
+        "stop_state": 0,
+        "interval_us": {
+          "min": 1997.3214285714287,
+          "mean": 1999.5263023017426,
+          "max": 2001.5
+        },
+        "currents_ma": {
+          "ia": {
+            "min": -40,
+            "mean": -0.828125,
+            "max": 40
+          },
+          "ib": {
+            "min": -48,
+            "mean": 1.267578125,
+            "max": 50
+          },
+          "id": {
+            "min": -6,
+            "mean": 0.22265625,
+            "max": 11
+          },
+          "iq": {
+            "min": -6,
+            "mean": 21.255859375,
+            "max": 48
+          },
+          "iq_target": {
+            "min": -6,
+            "mean": 21.16015625,
+            "max": 49
+          }
+        },
+        "ud_v": {
+          "min": -0.0824576,
+          "mean": -0.0066844,
+          "max": 0.060608
+        },
+        "uq_v": {
+          "min": 0.0711296,
+          "mean": 0.26007192500000004,
+          "max": 0.357888
+        },
+        "max_command_line_error_duty": null,
+        "iq_tracking_error_rms_ma": 2.51441158623643,
+        "large_id_records": 0,
+        "ud_opposes_large_id_fraction": null,
+        "speed": {
+          "control_rpm": {
+            "min": 1.1936620731892151,
+            "mean": 35.0245817592771,
+            "max": 69.34699180400064
+          },
+          "command_rpm": {
+            "min": 34.99817198590779,
+            "mean": 34.99817198590779,
+            "max": 34.99817198590779
+          },
+          "speed_error_rms_rpm": 16.84365338917283,
+          "pi_request_electrical_ma": {
+            "min": -6,
+            "mean": 21.95703125,
+            "max": 49
+          },
+          "request_minus_target_rms_ma": 4.134458852135307,
+          "encoder_processing_interval_us": {
+            "min": 651,
+            "mean": 994.072265625,
+            "max": 1253
+          }
+        }
+      },
+      "span_s": 1.0217579404761905,
+      "gap_max_ma": 17,
+      "gap_exceeds_2ma_fraction": 0.16796875,
+      "recorded_rate_a_per_s": 1.0,
+      "fixed_request_time_to_close_max_gap_at_recorded_rate_ms": 17.0,
+      "fixed_request_replays": [
+        {
+          "rate_a_per_s": 0.2,
+          "request_gap_rms_ma": 13.503431866410837,
+          "request_gap_max_ma": 31.199114285714288,
+          "difference_from_recorded_target_rms_ma": 11.651060246277671
+        },
+        {
+          "rate_a_per_s": 0.5,
+          "request_gap_rms_ma": 10.493525058393153,
+          "request_gap_max_ma": 30.004458333333336,
+          "difference_from_recorded_target_rms_ma": 7.942888555786516
+        },
+        {
+          "rate_a_per_s": 1.0,
+          "request_gap_rms_ma": 4.9044651280114895,
+          "request_gap_max_ma": 21.0072976190477,
+          "difference_from_recorded_target_rms_ma": 1.5585371508281907
+        },
+        {
+          "rate_a_per_s": 2.0,
+          "request_gap_rms_ma": 1.0349277496558134,
+          "request_gap_max_ma": 8.0,
+          "difference_from_recorded_target_rms_ma": 3.7444536514557742
+        },
+        {
+          "rate_a_per_s": 1000.0,
+          "request_gap_rms_ma": 0.35355339059327373,
+          "request_gap_max_ma": 8.0,
+          "difference_from_recorded_target_rms_ma": 4.11931426332102
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Replay fixes the recorded PI request; it does not predict closed-loop speed after changing the limiter.",
+    "A limiter bottleneck is observed, but this alone does not prove the unique cause of speed ripple.",
+    "Angle-derived velocity shares the same encoder; it is not an independent tachometer.",
+    "Processing intervals are not sensor timestamps; trace cycles are not ADC trigger timestamps."
+  ]
+}

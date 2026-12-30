@@ -1,0 +1,163 @@
+{
+  "comparisons": [
+    {
+      "recorded_current_motor": 1,
+      "candidate_pwm_motor": 1,
+      "current_alpha_voltage_correlation": -0.9780324368796838,
+      "command_dot_current_mean": -0.16406444445112647,
+      "fixed_model_cases": [
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.8745967650816192
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.8712099040388468
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.8662684080707451
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 1.0990753726414109
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 1.0959056700266654
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 1.0912637383744743
+        }
+      ]
+    },
+    {
+      "recorded_current_motor": 1,
+      "candidate_pwm_motor": 2,
+      "current_alpha_voltage_correlation": 0.9525550759843455,
+      "command_dot_current_mean": 0.15715331953193798,
+      "fixed_model_cases": [
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.18658167609096704
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.1864879695487931
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.18710635747226229
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.0900988716245191
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.08389407039310515
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.07551352485231835
+        }
+      ]
+    },
+    {
+      "recorded_current_motor": 2,
+      "candidate_pwm_motor": 1,
+      "current_alpha_voltage_correlation": 0.9942901090828609,
+      "command_dot_current_mean": 0.1960037118117405,
+      "fixed_model_cases": [
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.17790521925755212
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.1764163249358592
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.17545230655154634
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.1438523192798497
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.13998554759280557
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.13565309567807157
+        }
+      ]
+    },
+    {
+      "recorded_current_motor": 2,
+      "candidate_pwm_motor": 2,
+      "current_alpha_voltage_correlation": -0.9935290353053062,
+      "command_dot_current_mean": -0.20787363445512552,
+      "fixed_model_cases": [
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 0.8664278004613006
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 0.8681027642062672
+        },
+        {
+          "r_ohm": 2.55,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 0.8708687823726842
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0003,
+          "rms_voltage_residual_v": 1.1498977251259828
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0009,
+          "rms_voltage_residual_v": 1.1509127096214262
+        },
+        {
+          "r_ohm": 4.4,
+          "l_h": 0.0018,
+          "rms_voltage_residual_v": 1.1526296494185184
+        }
+      ]
+    }
+  ],
+  "method": "Fixed R/L/flux PMSM voltage residual, SG(51,3) current/angle smoothing; trim 30 edge samples.",
+  "limits": [
+    "PWM fields are commands, not measured bridge voltages.",
+    "Motor R/L/flux, inverter drops and angle extrapolation are approximate.",
+    "Cross association is strongly supported; separate bridge excitation must verify it."
+  ],
+  "source_sha256": "ce057f5bace9b39186176f85f4e3ec2151a4b07167ae930cbdf580955ff3c990"
+}

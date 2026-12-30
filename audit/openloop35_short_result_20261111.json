@@ -1,0 +1,90 @@
+{
+  "source": "docs/measurements/uart1_20261111_153805_749_COM24.txt",
+  "source_sha256": "36067996164f7e1b76969dcfd50481b638fb103364a5da637dc90d95866e25bb",
+  "firmware": "speed-ref-ramp-20261111",
+  "requested_rpm_from_instruction": 35,
+  "user_observation": "Both motors smooth, essentially no stutter",
+  "user_stop": "Manual KEY3 early stop, not automatic timeout",
+  "openloop_records": 44,
+  "observed_span_s": 4.299975952380953,
+  "observed_states": [
+    0
+  ],
+  "motor_masks": [
+    3
+  ],
+  "fault_states": [],
+  "windows": [
+    {
+      "exclude_first_s": 0,
+      "records": 44,
+      "motors": [
+        {
+          "motor": 1,
+          "display_mean_rpm": 21.022727272727273,
+          "display_std_rpm": 22.217405785435677,
+          "display_min_rpm": -59,
+          "display_max_rpm": 47,
+          "display_median_rpm": 29.0
+        },
+        {
+          "motor": 2,
+          "display_mean_rpm": 27.931818181818183,
+          "display_std_rpm": 14.843727979539997,
+          "display_min_rpm": -36,
+          "display_max_rpm": 44,
+          "display_median_rpm": 32.5
+        }
+      ]
+    },
+    {
+      "exclude_first_s": 2,
+      "records": 24,
+      "motors": [
+        {
+          "motor": 1,
+          "display_mean_rpm": 22.875,
+          "display_std_rpm": 23.25100804266344,
+          "display_min_rpm": -59,
+          "display_max_rpm": 47,
+          "display_median_rpm": 32.0
+        },
+        {
+          "motor": 2,
+          "display_mean_rpm": 34.208333333333336,
+          "display_std_rpm": 5.0413223022889095,
+          "display_min_rpm": 23,
+          "display_max_rpm": 44,
+          "display_median_rpm": 34.0
+        }
+      ]
+    },
+    {
+      "exclude_first_s": 3,
+      "records": 13,
+      "motors": [
+        {
+          "motor": 1,
+          "display_mean_rpm": 34.07692307692308,
+          "display_std_rpm": 3.5401333843088776,
+          "display_min_rpm": 29,
+          "display_max_rpm": 41,
+          "display_median_rpm": 33.0
+        },
+        {
+          "motor": 2,
+          "display_mean_rpm": 34.46153846153846,
+          "display_std_rpm": 5.358176851467077,
+          "display_min_rpm": 23,
+          "display_max_rpm": 44,
+          "display_median_rpm": 35.0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Only ~4.3 s was captured; startup and estimator outliers remain.",
+    "Displayed integer RPM is not an independent tachometer.",
+    "Open-loop excitation/torque stiffness differs from current-mode FOC; smooth open-loop alone does not identify the failing closed-loop component."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "bus_v": 12.8,
+  "foc_records": 150,
+  "running_records": 0,
+  "last_state": 12,
+  "alignment": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "travel": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "owner_diagnostic": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1000,
+    1000,
+    0,
+    0
+  ],
+  "firmware_tags": [
+    "adc-owner-20261110"
+  ],
+  "malformed_records": [],
+  "running_current_ma": {
+    "id1": null,
+    "iq1": null,
+    "id2": null,
+    "iq2": null
+  },
+  "trace": [],
+  "limitations": [
+    "CCR fields are commanded preloads, not physical PWM measurements.",
+    "Slow foc snapshots cannot prove fast-loop stability or identify its failure cause.",
+    "Voltage/current sign statistics alone do not establish plant polarity during transients."
+  ],
+  "fast_data_available": false
+}

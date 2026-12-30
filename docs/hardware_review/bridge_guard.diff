@@ -1,0 +1,18 @@
+--- a/Core/Src/torque_control.c
++++ b/Core/Src/torque_control.c
+@@ -302,6 +302,7 @@
+   if (!route_applied)
+   {
+     uint32_t saved = Lock();
++    if (state != TORQUE_CONTROL_ALIGNING) { Unlock(saved); return; }
+     uint8_t mask = (uint8_t)(route_case % 3U + 1U);
+     for (uint8_t i=0U; i<2U; ++i)
+       HAL_GPIO_WritePin(MotorEnable_PhysicalPort(i),MotorEnable_PhysicalPin(i),
+@@ -375,6 +376,7 @@
+     uint8_t test = (alignment_stage == ALIGN_OWNER_M1) ? 0U : 1U;
+     float norm[2];
+     uint32_t saved = Lock();
++    if (state != TORQUE_CONTROL_ALIGNING) { Unlock(saved); return; }
+     alignment_sample_enable = 0U;
+     for (uint8_t i = 0U; i < 2U; ++i)
+     {

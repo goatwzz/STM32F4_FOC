@@ -1,0 +1,632 @@
+{
+  "source": "docs/measurements/uart1_20261111_115125_098_COM24.txt",
+  "source_sha256": "18bfdd4d9120cc97d4f1241c4fafa0ae87ac267113c9aef768eb050b54e43bc2",
+  "firmware_tags": [
+    "speed-observe-20261111"
+  ],
+  "speed_config": [
+    3000,
+    15000,
+    200,
+    10000,
+    5000
+  ],
+  "recorded_requested_rpm": [
+    35.0
+  ],
+  "performance": {
+    "target_rpm_from_test_instruction": 35.0,
+    "target_is_not_transmitted_in_legacy_foc_frame": true,
+    "run_records": 394,
+    "run_observed_span_s": 39.299940642857145,
+    "excluded_startup_s": 2.0,
+    "analysis_records": 374,
+    "analysis_span_s": 37.299916952380954,
+    "observed_states": [
+      0,
+      1,
+      2
+    ],
+    "fault_states_observed": [],
+    "final_state": 0,
+    "adc_fault_codes_during_run": [
+      0
+    ],
+    "sample_rate_flags_during_run": [
+      1
+    ],
+    "max_encoder_gap_ms": 5,
+    "max_current_math_us": 12.208333333333334,
+    "max_adc_irq_us": 20.547619047619047,
+    "motors": [
+      {
+        "motor": 1,
+        "position_derived_mean_rpm": 34.96023184706241,
+        "mean_speed_error_rpm": -0.03976815293759017,
+        "displayed_rpm_mean": 34.00267379679144,
+        "displayed_rpm_min": 0,
+        "displayed_rpm_max": 71,
+        "displayed_rpm_std": 16.898802074922006,
+        "position_interval_rpm_min": 1.432019605551736,
+        "position_interval_rpm_max": 71.19479962908888,
+        "position_interval_rpm_std": 15.536860994668709,
+        "id_mean_ma": -0.029411764705882353,
+        "id_rms_ma": 1.7063893769835632,
+        "iq_error_mean_ma": -0.0053475935828877,
+        "iq_error_rms_ma": 2.1962534944228786,
+        "iq_error_max_abs_ma": 8,
+        "iq_target_observed_max_slew_a_per_s": 0.20024787826645352
+      },
+      {
+        "motor": 2,
+        "position_derived_mean_rpm": 34.93642255591608,
+        "mean_speed_error_rpm": -0.06357744408391852,
+        "displayed_rpm_mean": 33.73262032085562,
+        "displayed_rpm_min": 0,
+        "displayed_rpm_max": 74,
+        "displayed_rpm_std": 18.844796869951864,
+        "position_interval_rpm_min": 0.1907452974344493,
+        "position_interval_rpm_max": 75.83947190609896,
+        "position_interval_rpm_std": 17.277868285521244,
+        "id_mean_ma": 0.3181818181818182,
+        "id_rms_ma": 2.048215605295351,
+        "iq_error_mean_ma": 0.2700534759358289,
+        "iq_error_rms_ma": 2.2198665470318293,
+        "iq_error_max_abs_ma": 7,
+        "iq_target_observed_max_slew_a_per_s": 0.2001477042403069
+      }
+    ],
+    "limitations": [
+      "Target speed comes from the test instruction, not a recorded command field.",
+      "The displayed RPM estimator differs from control-loop velocity feedback.",
+      "Approximately 10 Hz foc snapshots do not uniquely identify the origin of speed ripple.",
+      "Encoder-position-derived speed is an interval average, not an instantaneous physical measurement."
+    ]
+  },
+  "malformed_records": [
+    "speed_diag"
+  ],
+  "trailing_incomplete_line": "speed_diag:35000,35000,35000,-",
+  "motors": [
+    {
+      "motor": 1,
+      "trace": {
+        "kind": "outer_trace",
+        "generation": 1,
+        "motor": 1,
+        "records": 512,
+        "complete": true,
+        "stop_state": 0,
+        "interval_us": {
+          "min": 1997.9285714285713,
+          "mean": 1999.5239260087596,
+          "max": 2001.4642857142858
+        },
+        "currents_ma": {
+          "ia": {
+            "min": -30,
+            "mean": 1.46484375,
+            "max": 37
+          },
+          "ib": {
+            "min": -42,
+            "mean": -4.513671875,
+            "max": 29
+          },
+          "id": {
+            "min": -7,
+            "mean": 0.099609375,
+            "max": 6
+          },
+          "iq": {
+            "min": -35,
+            "mean": -19.47265625,
+            "max": -5
+          },
+          "iq_target": {
+            "min": -31,
+            "mean": -19.271484375,
+            "max": -9
+          }
+        },
+        "ud_v": {
+          "min": -0.0610304,
+          "mean": 0.001452225,
+          "max": 0.0582912
+        },
+        "uq_v": {
+          "min": -0.3605376,
+          "mean": -0.242992225,
+          "max": -0.1384448
+        },
+        "max_command_line_error_duty": null,
+        "iq_tracking_error_rms_ma": 2.350614946136436,
+        "large_id_records": 0,
+        "ud_opposes_large_id_fraction": null,
+        "speed": {
+          "control_rpm": {
+            "min": -0.9167324722093173,
+            "mean": 33.81851679110866,
+            "max": 76.36572479435323
+          },
+          "command_rpm": {
+            "min": 34.99817198590779,
+            "mean": 34.99817198590779,
+            "max": 34.99817198590779
+          },
+          "speed_error_rms_rpm": 21.963267722683202,
+          "pi_request_electrical_ma": {
+            "min": -31,
+            "mean": -19.310546875,
+            "max": -7
+          },
+          "request_minus_target_rms_ma": 3.0136408628102984,
+          "encoder_processing_interval_us": {
+            "min": 596,
+            "mean": 999.451171875,
+            "max": 3551
+          }
+        }
+      },
+      "span_s": 1.021756726190476,
+      "gap_max_ma": 10,
+      "gap_exceeds_2ma_fraction": 0.30859375,
+      "fixed_request_time_to_close_max_gap_at_old_rate_ms": 50.0,
+      "fixed_request_replays": [
+        {
+          "rate_a_per_s": 0.2,
+          "request_gap_rms_ma": 3.191411542892561,
+          "request_gap_max_ma": 10.802200000000004,
+          "difference_from_recorded_target_rms_ma": 0.7223572203669131
+        },
+        {
+          "rate_a_per_s": 0.5,
+          "request_gap_rms_ma": 0.45527070972496353,
+          "request_gap_max_ma": 3.0017023809523655,
+          "difference_from_recorded_target_rms_ma": 2.831565238522933
+        },
+        {
+          "rate_a_per_s": 1.0,
+          "request_gap_rms_ma": 0.1531454254067003,
+          "request_gap_max_ma": 2.000511904761911,
+          "difference_from_recorded_target_rms_ma": 2.9862395736799603
+        },
+        {
+          "rate_a_per_s": 2.0,
+          "request_gap_rms_ma": 4.524641605863142e-05,
+          "request_gap_max_ma": 0.0010238095238222777,
+          "difference_from_recorded_target_rms_ma": 3.013635554940182
+        }
+      ]
+    },
+    {
+      "motor": 2,
+      "trace": {
+        "kind": "outer_trace",
+        "generation": 1,
+        "motor": 2,
+        "records": 512,
+        "complete": true,
+        "stop_state": 0,
+        "interval_us": {
+          "min": 1997.5595238095239,
+          "mean": 1999.5239260087596,
+          "max": 2001.4642857142858
+        },
+        "currents_ma": {
+          "ia": {
+            "min": -37,
+            "mean": 2.638671875,
+            "max": 40
+          },
+          "ib": {
+            "min": -29,
+            "mean": -2.302734375,
+            "max": 30
+          },
+          "id": {
+            "min": -9,
+            "mean": 0.24609375,
+            "max": 7
+          },
+          "iq": {
+            "min": 4,
+            "mean": 18.95703125,
+            "max": 33
+          },
+          "iq_target": {
+            "min": 8,
+            "mean": 18.91015625,
+            "max": 31
+          }
+        },
+        "ud_v": {
+          "min": -0.04168960000000001,
+          "mean": 0.0142655,
+          "max": 0.0634624
+        },
+        "uq_v": {
+          "min": 0.1396224,
+          "mean": 0.249944975,
+          "max": 0.393472
+        },
+        "max_command_line_error_duty": null,
+        "iq_tracking_error_rms_ma": 2.2586638749490815,
+        "large_id_records": 0,
+        "ud_opposes_large_id_fraction": null,
+        "speed": {
+          "control_rpm": {
+            "min": 0.5156620156177409,
+            "mean": 33.95880938664817,
+            "max": 78.34242918755457
+          },
+          "command_rpm": {
+            "min": 34.99817198590779,
+            "mean": 34.99817198590779,
+            "max": 34.99817198590779
+          },
+          "speed_error_rms_rpm": 22.87661530557521,
+          "pi_request_electrical_ma": {
+            "min": 5,
+            "mean": 18.501953125,
+            "max": 30
+          },
+          "request_minus_target_rms_ma": 4.1540172574268395,
+          "encoder_processing_interval_us": {
+            "min": 596,
+            "mean": 999.451171875,
+            "max": 3551
+          }
+        }
+      },
+      "span_s": 1.021756726190476,
+      "gap_max_ma": 12,
+      "gap_exceeds_2ma_fraction": 0.43359375,
+      "fixed_request_time_to_close_max_gap_at_old_rate_ms": 60.0,
+      "fixed_request_replays": [
+        {
+          "rate_a_per_s": 0.2,
+          "request_gap_rms_ma": 4.517927848223943,
+          "request_gap_max_ma": 12.602861904761896,
+          "difference_from_recorded_target_rms_ma": 0.9114029044188143
+        },
+        {
+          "rate_a_per_s": 0.5,
+          "request_gap_rms_ma": 0.6734510268460259,
+          "request_gap_max_ma": 4.999999999999997,
+          "difference_from_recorded_target_rms_ma": 3.8980469868624783
+        },
+        {
+          "rate_a_per_s": 1.0,
+          "request_gap_rms_ma": 0.30305106051320135,
+          "request_gap_max_ma": 4.999999999999997,
+          "difference_from_recorded_target_rms_ma": 4.1092773061403784
+        },
+        {
+          "rate_a_per_s": 2.0,
+          "request_gap_rms_ma": 0.2253562457753609,
+          "request_gap_max_ma": 4.999999999999997,
+          "difference_from_recorded_target_rms_ma": 4.146014518326085
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Replay fixes the recorded PI request; it does not predict closed-loop speed after changing the limiter.",
+    "A limiter bottleneck is observed, but this alone does not prove the unique cause of speed ripple.",
+    "Angle-derived velocity shares the same encoder; it is not an independent tachometer.",
+    "Processing intervals are not sensor timestamps; trace cycles are not ADC trigger timestamps."
+  ],
+  "hypothetical_friction_sweep": {
+    "is_identified_hardware_model": false,
+    "note": "18 assumed low-speed friction cases; changing slew alone need not remove oscillation.",
+    "cases": [
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 34.99824405878904,
+          "std_rpm": 0.017222673063187997,
+          "min_rpm": 34.94605057195827,
+          "max_rpm": 35.03372335494181
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.996529790574826,
+          "std_rpm": 0.017978893788459148,
+          "min_rpm": 34.9453327370945,
+          "max_rpm": 35.03479217942262
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 34.998635702018234,
+          "std_rpm": 0.0231770777570081,
+          "min_rpm": 34.936220220268176,
+          "max_rpm": 35.06043049236127
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.99472327949461,
+          "std_rpm": 0.02413680034163684,
+          "min_rpm": 34.92888165325652,
+          "max_rpm": 35.06126293368974
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 36.205543719997586,
+          "std_rpm": 24.595611899494113,
+          "min_rpm": 0.0,
+          "max_rpm": 73.59315625578385
+        },
+        "candidate_1_0": {
+          "mean_rpm": 33.3560651266963,
+          "std_rpm": 23.40439919975603,
+          "min_rpm": 0.02681060193008308,
+          "max_rpm": 68.68862086268534
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 34.99851609729467,
+          "std_rpm": 0.01734795864318281,
+          "min_rpm": 34.94744360675459,
+          "max_rpm": 35.03333872865087
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.99799825503436,
+          "std_rpm": 0.01880079011502594,
+          "min_rpm": 34.94345000944313,
+          "max_rpm": 35.03446537159392
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 34.99558693042748,
+          "std_rpm": 0.023033727544447883,
+          "min_rpm": 34.93555561756893,
+          "max_rpm": 35.04844280099416
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.99335356953031,
+          "std_rpm": 0.024103217717589918,
+          "min_rpm": 34.93531729994681,
+          "max_rpm": 35.05241294445237
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 35.00517425093918,
+          "std_rpm": 0.28010756009060195,
+          "min_rpm": 34.54958479870916,
+          "max_rpm": 35.47239892492241
+        },
+        "candidate_1_0": {
+          "mean_rpm": 35.00517425093918,
+          "std_rpm": 0.28010756009060195,
+          "min_rpm": 34.54958479870916,
+          "max_rpm": 35.47239892492241
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 34.995113202425614,
+          "std_rpm": 0.01806231056151626,
+          "min_rpm": 34.94679360849578,
+          "max_rpm": 35.03324678768892
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.992906101852334,
+          "std_rpm": 0.018400869637839934,
+          "min_rpm": 34.94281633163913,
+          "max_rpm": 35.03314036477318
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 34.996889843785986,
+          "std_rpm": 0.020544072061658876,
+          "min_rpm": 34.94089605502391,
+          "max_rpm": 35.04555908172511
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.996889843785986,
+          "std_rpm": 0.020544072061658876,
+          "min_rpm": 34.94089605502391,
+          "max_rpm": 35.04555908172511
+        }
+      },
+      {
+        "static_equivalent_a": 0.03,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 34.99926304909103,
+          "std_rpm": 0.03494224288296079,
+          "min_rpm": 34.92093352999447,
+          "max_rpm": 35.078560947374775
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.99926304909103,
+          "std_rpm": 0.03494224288296079,
+          "min_rpm": 34.92093352999447,
+          "max_rpm": 35.078560947374775
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 33.26091837228518,
+          "std_rpm": 63.77739270019319,
+          "min_rpm": 0.0,
+          "max_rpm": 190.70161078302576
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.998892863222515,
+          "std_rpm": 0.017371638874315858,
+          "min_rpm": 34.946973858244476,
+          "max_rpm": 35.0347912587499
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 34.68121027684114,
+          "std_rpm": 62.48643348451641,
+          "min_rpm": 0.0,
+          "max_rpm": 185.0169929419806
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.99902220473932,
+          "std_rpm": 0.022558871158616805,
+          "min_rpm": 34.925922591528696,
+          "max_rpm": 35.057215246728596
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.01,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 37.86072178709098,
+          "std_rpm": 58.13467333024498,
+          "min_rpm": 0.0,
+          "max_rpm": 161.69348076250907
+        },
+        "candidate_1_0": {
+          "mean_rpm": 38.39075426383605,
+          "std_rpm": 36.6058387434484,
+          "min_rpm": 0.0,
+          "max_rpm": 97.15488174419009
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 34.98056703576811,
+          "std_rpm": 52.015439777627684,
+          "min_rpm": 0.0,
+          "max_rpm": 141.98199874945203
+        },
+        "candidate_1_0": {
+          "mean_rpm": 35.001315372493956,
+          "std_rpm": 0.016396600545156334,
+          "min_rpm": 34.95042850681764,
+          "max_rpm": 35.033657061560724
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 33.798135586615786,
+          "std_rpm": 49.89924875735228,
+          "min_rpm": 0.0,
+          "max_rpm": 137.1886377438405
+        },
+        "candidate_1_0": {
+          "mean_rpm": 35.00142641104822,
+          "std_rpm": 0.02325118195273035,
+          "min_rpm": 34.934982215815005,
+          "max_rpm": 35.05469882785887
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.015,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 36.120158192932884,
+          "std_rpm": 42.71837564402166,
+          "min_rpm": 0.0,
+          "max_rpm": 114.1963457580335
+        },
+        "candidate_1_0": {
+          "mean_rpm": 36.010212763930205,
+          "std_rpm": 30.580879699084722,
+          "min_rpm": 0.0,
+          "max_rpm": 83.28046464523786
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 1.0,
+        "old_0_2": {
+          "mean_rpm": 34.997153692929835,
+          "std_rpm": 0.018866631706010373,
+          "min_rpm": 34.9442193562797,
+          "max_rpm": 35.03529046258955
+        },
+        "candidate_1_0": {
+          "mean_rpm": 35.00028058357313,
+          "std_rpm": 0.017788387889670014,
+          "min_rpm": 34.94684699530235,
+          "max_rpm": 35.039790672331186
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 2.0,
+        "old_0_2": {
+          "mean_rpm": 34.996461158702054,
+          "std_rpm": 0.021073564575367805,
+          "min_rpm": 34.938019220136475,
+          "max_rpm": 35.05307251627941
+        },
+        "candidate_1_0": {
+          "mean_rpm": 34.999486535174995,
+          "std_rpm": 0.020840962532894254,
+          "min_rpm": 34.94694570147668,
+          "max_rpm": 35.05401213629641
+        }
+      },
+      {
+        "static_equivalent_a": 0.04,
+        "kinetic_equivalent_a": 0.02,
+        "speed_scale_rad_s": 4.0,
+        "old_0_2": {
+          "mean_rpm": 32.96617688298595,
+          "std_rpm": 24.182902713074316,
+          "min_rpm": 0.0,
+          "max_rpm": 73.73152814069388
+        },
+        "candidate_1_0": {
+          "mean_rpm": 37.268614449755155,
+          "std_rpm": 23.412851590951067,
+          "min_rpm": 0.029219672120422032,
+          "max_rpm": 68.68564419009999
+        }
+      }
+    ]
+  }
+}

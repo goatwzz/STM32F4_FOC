@@ -1,0 +1,81 @@
+{
+  "source": "docs/measurements/vofa_4channel_export_20261110.csv",
+  "sha256": "f842c320ab3281d4c5dbac5091ab552e6eee84a3142ad2e656690d88d8ece1e8",
+  "header": [
+    "I0",
+    "I1",
+    "I2",
+    "I3"
+  ],
+  "row_count": 188,
+  "alternating_groups": [
+    {
+      "zero_based_parity": 0,
+      "rows": 94,
+      "min": [
+        0.0,
+        0.0,
+        35.0,
+        35.0
+      ],
+      "max": [
+        66.0,
+        73.0,
+        35.0,
+        35.0
+      ],
+      "mean": [
+        22.01063829787234,
+        22.97872340425532,
+        35.0,
+        35.0
+      ],
+      "rows_with_last_two_35": 94
+    },
+    {
+      "zero_based_parity": 1,
+      "rows": 94,
+      "min": [
+        -32.0,
+        -8.0,
+        -7.0,
+        -34.0
+      ],
+      "max": [
+        12.0,
+        18.0,
+        10.0,
+        6.0
+      ],
+      "mean": [
+        -1.7765957446808511,
+        1.6170212765957446,
+        1.1382978723404256,
+        -4.095744680851064
+      ],
+      "rows_with_last_two_35": 0
+    }
+  ],
+  "missing": [
+    "message prefixes",
+    "control state/mode",
+    "Ud/Uq",
+    "electrical angle",
+    "CCR commands",
+    "trace begin/end",
+    "timestamps"
+  ],
+  "interpretation": "Four-channel export matches legacy motor/current frame layout. This does not establish which firmware is currently flashed or the cause of overspeed.",
+  "capture_attempt": {
+    "port": "COM24",
+    "opened": false,
+    "error": "The port COM24 does not exist",
+    "enumerated_ports": [
+      "COM3",
+      "COM4",
+      "COM5",
+      "COM21",
+      "COM22"
+    ]
+  }
+}
