@@ -8,12 +8,10 @@
 
 ```mermaid
 flowchart TD
-    subgraph L5["5. 桌面上位机与离线验证层 (PC / Python)"]
-        UI["FOC Studio 桌面端\ntools/foc_console.py (主控与布局)\ntools/foc_widgets.py (自绘仪表/示波器/主题)"]
+    subgraph L5["5. 桌面上位机层 (PC / PyQt5)"]
+        UI["FOC Studio 桌面端\ntools/foc_console.py (主控与布局)\ntools/foc_widgets.py (自绘仪表/示波器/启动页)"]
         LINK["串口协议与遥测层\ntools/demo_link.py\ntools/axis_feedback.py"]
-        VER["15 项自动化回归套件\ntools/verify_foc.py\ntests/test_foc.c + 4×Qt UI测试"]
         UI <--> LINK
-        VER -.->|"宿主仿真 & 固件编译校验"| L3
     end
 
     subgraph L4["4. 板级应用与人机交互层 (STM32 Foreground)"]
@@ -131,4 +129,3 @@ flowchart LR
 | **桌面通信** | `tools/demo_link.py` / `axis_feedback.py` | 串口收发、心跳与 `ntc:` 遥测解析、原点持久化、阻力与波形数据转换 |
 | **桌面组件** | `tools/foc_widgets.py` | PyQt5 暗色主题样式、自绘 `Dial`、`AxisPanel`、`Scope`（30 FPS 节流+降采样） |
 | **桌面主控** | `tools/foc_console.py` / `live_console.py` | `FOC Studio` 主窗口、仅选模式不误启动逻辑、双轴复位自动停机、CSV 导出 |
-| **回归验证** | `tools/verify_foc.py` / `tests/test_foc.c` | 15 项自动化检查（主机仿真、4×Qt UI 自动化、Debug/Release 零警告构建） |

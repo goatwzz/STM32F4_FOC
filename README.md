@@ -1,6 +1,6 @@
 # STM32F4_FOC — 双电机 FOC 控制器、触觉力反馈与 FOC Studio 上位机
 
-基于 **STM32F407VE** 的完整双轴无刷电机 FOC 软硬件开源工程，包含：**20 kHz 硬实时电流闭环固件、非对称双向力反馈与多模式触觉旋钮引擎、PyQt5 实时示波器上位机（FOC Studio）、立创 EDA PCB 工程、SolidWorks 3D 结构件** 以及 **15 项全自动离线回归验证套件**。
+基于 **STM32F407VE** 的完整双轴无刷电机 FOC 软硬件开源工程，包含：**20 kHz 硬实时电流闭环固件、非对称双向力反馈与多模式触觉旋钮引擎、PyQt5 实时示波器上位机（FOC Studio）、立创 EDA PCB 工程** 以及 **SolidWorks 3D 结构件**。
 
 > 预编译固件（`.elf`/`.bin`）与 Windows 单文件上位机 `FOC_Studio.exe` 请直接前往本仓库 **[Releases](../../releases)** 下载。
 >
@@ -71,12 +71,13 @@ STM32F4_FOC/
 │   ├── CAD/                      # SolidWorks 3D 结构件（电池仓、电机转接固定座）
 │   └── Photos/                   # 实机高清照片
 ├── tools/
+│   ├── live_console.py           # FOC Studio 启动入口
 │   ├── foc_console.py            # FOC Studio 主窗口与模式控制
 │   ├── foc_widgets.py            # 暗色主题、实物启动页、自绘表盘与示波器
 │   ├── demo_link.py              # 串口收发、心跳遥测与原点持久化
-│   ├── verify_foc.py             # 15 项全自动回归验证入口
+│   ├── axis_feedback.py          # 阻力与波形辅助计算
+│   ├── assets/foc_rig_cutout.png # 启动页硬件实物透明抠图
 │   └── build_foc.ps1 / build_console.ps1
-├── tests/                        # 宿主 C 仿真测试 (test_foc.c) 与 4×PyQt5 UI 自动化测试
 ├── docs/
 │   ├── HARDWARE_SELECTION.md     # 完整硬件选型、驱动能力、电源树与电机适配说明
 │   ├── SOFTWARE_ARCHITECTURE.md  # 完整软件分层架构、实时中断时序与数据流框图
@@ -89,7 +90,7 @@ STM32F4_FOC/
 
 ---
 
-## 快速构建与验证
+## 快速构建与运行
 
 ### 1. 编译固件（ARM GCC + CMake）
 ```powershell
@@ -97,12 +98,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_foc.ps1 -Preset 
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build_foc.ps1 -Preset DAPLinkRelease
 ```
 
-### 2. 运行 15 项全量回归（宿主仿真 + UI 自动化 + 固件零警告编译）
-```powershell
-python tools/verify_foc.py
-```
-
-### 3. 运行或打包 FOC Studio 上位机
+### 2. 运行或打包 FOC Studio 上位机
 ```powershell
 # 源码运行
 python tools/live_console.py

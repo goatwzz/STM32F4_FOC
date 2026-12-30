@@ -1,9 +1,0 @@
-{
-  "only_parameter_changed": "outer Iq slew 1000 -> 1 A/s in temporary include directory",
-  "production_sources_changed": false,
-  "expected_failure_observed": true,
-  "native_exit_code": 3,
-  "failure": "actual speed control path does not deliver its PI request within 1 mA",
-  "log": "build/verification/outer_ramp_negative_control.log",
-  "temporary_configuration_sha256": "1ede1d8b5726b298a5023c51fbdf758ed18ef651380371807a62feb64bec8f49"
-}

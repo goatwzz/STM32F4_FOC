@@ -1,6 +1,6 @@
 # STM32F4_FOC 硬件选型、电气规格与电源分配说明
 
-本文档基于本仓库真实原理图（[SCH_FOC_V1.0.pdf](../Hardware/PCB/SCH_FOC_V1.0.pdf)、[SCH_MT6816.pdf](../Hardware/PCB/SCH_MT6816.pdf)）、BOM 清单（[FOC_parts.csv](hardware_review/FOC_parts.csv)）与网表（[FOC_nets.csv](hardware_review/FOC_nets.csv)）整理，详细说明整板器件选型、驱动能力、电源分配架构、电机适配范围与无线调参扩展方式。
+本文档基于本仓库真实原理图（[SCH_FOC_V1.0.pdf](../Hardware/PCB/SCH_FOC_V1.0.pdf)、[SCH_MT6816.pdf](../Hardware/PCB/SCH_MT6816.pdf)）、立创 EDA 工程（[ProPrj_FOC-V1.0_2026-12-30.epro](../Hardware/PCB/ProPrj_FOC-V1.0_2026-12-30.epro)）与网表（[Netlist_FOC_V1.0.tel](../Hardware/PCB/Netlist_FOC_V1.0.tel)）整理，详细说明整板器件选型、驱动能力、电源分配架构、电机适配范围与无线调参扩展方式。
 
 ---
 

@@ -4,7 +4,10 @@ import json
 from pathlib import Path
 import time
 import serial
-from foc_trial import packet
+import binascii, struct
+def packet(op, ident, target=0, ticks=0, gains=(100,)*5):
+    body = struct.pack('>2scHh6B', b'\xa5\x5a', op.encode(), ident, target, ticks, *gains)
+    return body + struct.pack('>H', binascii.crc_hqx(body, 0))
 
 FIELDS = 'id mode tick_ms state target pos1_deg pos2_deg rpm1 rpm2 iq1_ma iq2_ma ref1_ma ref2_ma ui fault'.split()
 LIMITS = dict(g=200,h=100,l=100,r=100,v=200,p=1800,i=100,z=0)
