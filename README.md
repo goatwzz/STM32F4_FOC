@@ -3,6 +3,10 @@
 基于 **STM32F407VE** 的完整双轴无刷电机 FOC 软硬件开源工程，包含：**20 kHz 硬实时电流闭环固件、非对称双向力反馈与多模式触觉旋钮引擎、PyQt5 实时示波器上位机（FOC Studio）、立创 EDA PCB 工程、SolidWorks 3D 结构件** 以及 **15 项全自动离线回归验证套件**。
 
 > 预编译固件（`.elf`/`.bin`）与 Windows 单文件上位机 `FOC_Studio.exe` 请直接前往本仓库 **[Releases](../../releases)** 下载。
+>
+> **核心技术文档**：
+> - **[硬件选型、电气规格与电源分配说明 (docs/HARDWARE_SELECTION.md)](docs/HARDWARE_SELECTION.md)** — 完整 BOM 选型、L6234 驱动能力、Power Tree 电源树、电机适配范围与无线串口调参指南
+> - **[软件分层架构与实时控制框图 (docs/SOFTWARE_ARCHITECTURE.md)](docs/SOFTWARE_ARCHITECTURE.md)** — 20 kHz / 1 kHz / 200 Hz 任务时序、串级闭环与触觉力反馈数据流
 
 ---
 
@@ -74,6 +78,7 @@ STM32F4_FOC/
 │   └── build_foc.ps1 / build_console.ps1
 ├── tests/                        # 宿主 C 仿真测试 (test_foc.c) 与 4×PyQt5 UI 自动化测试
 ├── docs/
+│   ├── HARDWARE_SELECTION.md     # 完整硬件选型、驱动能力、电源树与电机适配说明
 │   ├── SOFTWARE_ARCHITECTURE.md  # 完整软件分层架构、实时中断时序与数据流框图
 │   └── FOC_STUDIO.md             # 上位机使用与联调说明
 ├── Drivers/ & cmake/             # STM32F4 HAL 与 CMake 工具链配置
