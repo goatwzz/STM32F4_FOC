@@ -26,7 +26,11 @@ void ST7789_FillScreen(uint16_t color);
 /* Caller keeps frame immutable until FrameBusy clears. Process sends at most
  * 32 pixels per call; SPI errors abort the frame instead of blocking control. */
 HAL_StatusTypeDef ST7789_QueueFrame(const uint16_t *frame);
+/* Source is always the full screen with lcd_width stride. */
+HAL_StatusTypeDef ST7789_QueueRegion(const uint16_t *frame, uint16_t x, uint16_t y,
+                                     uint16_t width, uint16_t height);
 uint8_t ST7789_FrameBusy(void);
+uint8_t ST7789_NeedsFullFrame(void);
 void ST7789_Process(void);
 void ST7789_DrawSlideFrames(const uint16_t *current_frame,
                             const uint16_t *next_frame,

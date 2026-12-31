@@ -41,10 +41,10 @@ flowchart TD
     end
 
     subgraph L1["1. 硬件物理层 (STM32F407VE + 功率板)"]
-        HW["TIM1/TIM8 互补PWM + L6234 功率桥\nADC1/ADC2 注入相电流 + ADC3 VBUS/2×NTC\nSPI1/SPI2 双 MT6816 + UART1 (115200)"]
+        HW["TIM1/TIM8 三相 PWM + L6234 功率桥\nADC1/ADC2 注入相电流 + ADC3 VBUS/2×NTC\nSPI1/SPI2 双 MT6816 + USART3 (115200)"]
     end
 
-    LINK <==>|"UART1 二进制帧 + 5Hz/50Hz 遥测"| TRIAL
+    LINK <==>|"USART3 二进制帧 + 5Hz/50Hz 遥测"| TRIAL
     DEMO --> TC
     DEMO --> OL
     TC --> DRV_PWM
@@ -74,7 +74,7 @@ flowchart LR
     end
 
     subgraph UART_ISR["异步中断 (零阻塞)"]
-        UART_RX["USART1 RXNE/ORE 中断\nTrial_Byte() → 64B 无锁环形队列"]
+        UART_RX["USART3 RXNE/ORE 中断\nTrial_Byte() → 64B 无锁环形队列"]
         ADC3_IRQ["ADC3 转换完成/错误恢复\n8点 EMA → VBUS + NTC1/NTC2"]
     end
 
@@ -82,7 +82,7 @@ flowchart LR
         ENC["MT6816 双轴编码器读取\n位置/速度/fast_velocity 更新"]
         OUTER["TorqueControl_Process()\n200 Hz 位置环 → 1 kHz 速度/触觉环\n调用 FOC_Haptics_ComputeLink/Knob\n过流/过速/跟踪/温压故障判定"]
         CMD["Trial_Process()\n指令校验与模式切换"]
-        TELEM["LCD 局部刷新 + WS2812\nUART1 50Hz 实时流 / 5Hz 空闲心跳"]
+        TELEM["LCD 局部刷新 + WS2812\nUSART3 50Hz 实时流 / 5Hz 空闲心跳"]
         ENC --> OUTER --> CMD --> TELEM
     end
 
@@ -124,7 +124,7 @@ flowchart LR
 | **配置与数学** | `Core/Src/foc_math.c` | 256 点线性插值 `FOC_SinCos()`、Clarke/Park、SVPWM、角度差分 |
 | **FOC 核心** | `Core/Src/torque_control.c` | 20 kHz 电流环、1 kHz 速度环、200 Hz 位置环、谐波抑制、标定与保护状态机 |
 | **触觉引擎** | `Core/Src/foc_haptics.c` | 零 HAL 依赖的纯算法触觉模块：非对称双向力反馈、三档/棘轮/弹簧/阻尼/滑行/复位 |
-| **通信与追踪** | `Core/Src/foc_trial.c` / `foc_trace.c` | 64 字节无锁 SPSC UART1 协议解析、CRC16 校验、20 kHz 电流冻结缓冲 |
+| **通信与追踪** | `Core/Src/foc_trial.c` / `foc_trace.c` | 64 字节无锁 SPSC USART3 协议解析、CRC16 校验、20 kHz 电流冻结缓冲 |
 | **板级调度** | `Core/Src/board_demo.c` / `motor_ui.c` | 主循环编排、ADC3 母线与双 NTC 采集、MT6816 采样、LCD/RGB/蜂鸣器与遥测 |
 | **桌面通信** | `tools/demo_link.py` / `axis_feedback.py` | 串口收发、心跳与 `ntc:` 遥测解析、原点持久化、阻力与波形数据转换 |
 | **桌面组件** | `tools/foc_widgets.py` | PyQt5 暗色主题样式、自绘 `Dial`、`AxisPanel`、`Scope`（30 FPS 节流+降采样） |

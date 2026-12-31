@@ -19,7 +19,9 @@
 
 #define ST7789_NATIVE_WIDTH  135U
 #define ST7789_NATIVE_HEIGHT 240U
-#define ST7789_SPI_TIMEOUT_MS 1U
+/* HAL checks elapsed whole ticks >= timeout, even for a 64-byte burst.
+ * Allow a tick boundary plus interrupt latency. Never wait indefinitely. */
+#define ST7789_SPI_TIMEOUT_MS 3U
 
 extern TIM_HandleTypeDef htim3;
 
@@ -31,6 +33,11 @@ static uint16_t lcd_y_offset = 40U;
 static const uint16_t *queued_frame;
 static uint32_t frame_cursor;
 static uint8_t frame_window_pending;
+static uint8_t frame_retried, refresh_required;
+static uint16_t region_x, region_y, region_width, region_height;
+static volatile uint32_t lcd_pixels_sent;
+/* SWD diagnostics: completed frames, failed transfers and discarded frames. */
+static volatile uint32_t lcd_frames_ok, lcd_transfer_errors, lcd_frames_dropped;
 
 static HAL_StatusTypeDef ST7789_WriteCommand(uint8_t command);
 static HAL_StatusTypeDef ST7789_WriteData(const uint8_t *data, uint16_t size);
@@ -274,39 +281,75 @@ uint16_t ST7789_GetHeight(void) { return lcd_height; }
 
 HAL_StatusTypeDef ST7789_QueueFrame(const uint16_t *frame)
 {
-  if (lcd_spi == NULL || frame == NULL || queued_frame != NULL) return HAL_ERROR;
+  return ST7789_QueueRegion(frame,0,0,lcd_width,lcd_height);
+}
+uint8_t ST7789_NeedsFullFrame(void) { return refresh_required; }
+
+HAL_StatusTypeDef ST7789_QueueRegion(const uint16_t *frame, uint16_t x, uint16_t y,
+                                     uint16_t width, uint16_t height)
+{
+  if (!lcd_spi || !frame || queued_frame || !width || !height ||
+      (uint32_t)x+width>lcd_width || (uint32_t)y+height>lcd_height) return HAL_ERROR;
+  region_x=x; region_y=y; region_width=width; region_height=height;
+  frame_retried = 0U;
   queued_frame = frame;
   frame_cursor = 0U;
   frame_window_pending = 1U;
   return HAL_OK;
 }
 uint8_t ST7789_FrameBusy(void) { return queued_frame != NULL; }
+static void ST7789_FrameError(void)
+{
+  ++lcd_transfer_errors;
+  if (frame_retried) {
+    ++lcd_frames_dropped;
+    refresh_required=1;
+    queued_frame = NULL;
+    return;
+  }
+  /* A partial SPI write leaves the LCD cursor unknown. Reissue CASET,
+   * RASET and RAMWR before retrying the same immutable frame once. */
+  frame_retried = 1U;
+  frame_cursor = 0U;
+  frame_window_pending = 1U;
+}
+
 void ST7789_Process(void)
 {
   if (queued_frame == NULL) return;
   if (frame_window_pending)
   {
-    if (ST7789_SetWindow(0U, 0U, lcd_width - 1U, lcd_height - 1U) != HAL_OK)
-      queued_frame = NULL;
-    frame_window_pending = 0U;
+    if (ST7789_SetWindow(region_x,region_y,region_x+region_width-1U,region_y+region_height-1U) != HAL_OK)
+      ST7789_FrameError();
+    else
+      frame_window_pending = 0U;
     return;
   }
   uint8_t bytes[64];
-  uint32_t remaining = (uint32_t)lcd_width * lcd_height - frame_cursor;
+  /* A transfer never crosses the end of a source row. */
+  uint32_t row=frame_cursor/region_width;
+  uint32_t col=frame_cursor-row*region_width;
+  uint32_t source=(region_y+row)*lcd_width+region_x+col;
+  uint32_t remaining=region_width-col;
   uint16_t count = remaining > 32U ? 32U : (uint16_t)remaining;
   for (uint16_t i = 0U; i < count; ++i)
   {
-    uint16_t pixel = queued_frame[frame_cursor + i];
+    uint16_t pixel = queued_frame[source + i];
     bytes[2U*i] = (uint8_t)(pixel >> 8);
     bytes[2U*i+1U] = (uint8_t)pixel;
   }
   if (ST7789_WriteData(bytes, 2U*count) != HAL_OK)
   {
-    queued_frame = NULL;
+    ST7789_FrameError();
     return;
   }
   frame_cursor += count;
-  if (frame_cursor == (uint32_t)lcd_width * lcd_height) queued_frame = NULL;
+  lcd_pixels_sent+=count;
+  if (frame_cursor == (uint32_t)region_width * region_height) {
+    if(region_width==lcd_width && region_height==lcd_height) refresh_required=0;
+    ++lcd_frames_ok;
+    queued_frame = NULL;
+  }
 }
 
 static HAL_StatusTypeDef ST7789_WriteCommand(uint8_t command)

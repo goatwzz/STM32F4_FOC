@@ -94,6 +94,18 @@ class Link:
         if self.dev.write(msg)!=len(msg):
             raise OSError('串口写入不完整')
 
+    def preview_mode(self,mode,detail):
+        # Reserved D opcode, id zero. No command id, deadline or heartbeat update.
+        now=time.monotonic()
+        previous=getattr(self,'_display_sent',None)
+        delay=.55 if previous==(mode,detail) else .08
+        if now-getattr(self,'_display_time',-1)<delay: return
+        if mode not in ('i','v','p','h','g') or self.own or self.stopping: return
+        msg=packet('D',0,detail,ord(mode))
+        if self.dev.write(msg)!=len(msg): raise OSError('LCD 预览帧发送不完整')
+        self._display_sent=(mode,detail)
+        self._display_time=now
+
     def effect(self,code):
         if not self.fx or not (code in (2,10,11,12,13,19) or 100<=code<=200):
             raise ValueError('请升级旋钮固件')

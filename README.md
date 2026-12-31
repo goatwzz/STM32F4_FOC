@@ -4,6 +4,26 @@
 
 > 预编译固件（`.elf`/`.bin`）与 Windows 单文件上位机 `FOC_Studio.exe` 请直接前往本仓库 **[Releases](../../releases)** 下载。
 >
+> **v1.1.0** 使用 CH9143 无线串口。FOC Studio 连接接收器对应的 COM 口，板端使用 USART3（PB10 TX、PB11 RX，115200、8N1）。板载 CH340N 不承载当前演示协议。
+
+## 项目框架与接线资料
+
+[下载 6 页 PowerPoint](docs/architecture/FOC-Architecture.pptx) · [硬件选型与 100 脚分配表](docs/architecture/FOC-IO.pdf) · [离线 IO 查询页](docs/architecture/FOC-IO.html) · [上位机使用说明](docs/FOC_STUDIO.md)
+
+| 框架 | 高清预览 | 可编辑源图 |
+| --- | --- | --- |
+| 软件分层 | [PNG](docs/architecture/FOC-software.png) | [draw.io](docs/architecture/FOC-software.drawio) |
+| 开环与闭环控制 | [PNG](docs/architecture/FOC-control.png) | [draw.io](docs/architecture/FOC-control.drawio) |
+| 硬件架构 | [PNG](docs/architecture/FOC-hardware.png) | [draw.io](docs/architecture/FOC-hardware.drawio) |
+
+两轴均使用 2804 云台电机（12 槽 14 极）。逻辑轴 1 对应板上 M2（CN5），逻辑轴 2 对应板上 M1（CN3）。接线时请先核对手册第 3 页。
+
+### v1.1.0 更新
+
+- FOC Studio 将绘图和串口收包分开。波形滚动采用约 40 ms 显示缓冲，CSV 保留原始采样。
+- LCD 跟随上位机切换模式，运行时局部刷新角度、转速或电流指示。[查看 12 种模式的模拟预览](docs/architecture/LCD-motion.gif)
+- 普通弹簧回中系数调至 0.520 A/rad，阻尼弹簧保持 0.360 A/rad。两种弹簧的电流指令限幅均为 100 mA。
+
 > **核心技术文档**：
 > - **[硬件选型、电气规格与电源分配说明 (docs/HARDWARE_SELECTION.md)](docs/HARDWARE_SELECTION.md)** — 完整 BOM 选型、L6234 驱动能力、Power Tree 电源树、电机适配范围与无线串口调参指南
 > - **[软件分层架构与实时控制框图 (docs/SOFTWARE_ARCHITECTURE.md)](docs/SOFTWARE_ARCHITECTURE.md)** — 20 kHz / 1 kHz / 200 Hz 任务时序、串级闭环与触觉力反馈数据流

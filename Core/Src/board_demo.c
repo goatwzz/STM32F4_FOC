@@ -1,3 +1,4 @@
+#include "lcd_mode.h"
 #include "board_demo.h"
 #include "buzzer.h"
 #include "mt6816.h"
@@ -26,7 +27,7 @@ extern TIM_HandleTypeDef htim8;
 extern ADC_HandleTypeDef hadc1;
 extern ADC_HandleTypeDef hadc2;
 extern ADC_HandleTypeDef hadc3;
-extern UART_HandleTypeDef huart1;
+extern UART_HandleTypeDef huart3;
 
 #define ADC3_SAMPLE_PERIOD_MS  10U
 #define ADC3_VDDA_MV           FOC_ADC_VDDA_MV
@@ -434,7 +435,7 @@ static uint8_t BoardDemo_SendFrozenTrace(void)
     began = finished = 0U;
   }
   if (!info.frozen || finished || (info.count[0] == 0U && info.count[1] == 0U)) return 0U;
-  if (huart1.gState != HAL_UART_STATE_READY) return 1U;
+  if (huart3.gState != HAL_UART_STATE_READY) return 1U;
   int used = 0;
   uint16_t next_cursor[2] = {cursor[0],cursor[1]};
   uint8_t next_began = began, next_finished = finished;
@@ -481,7 +482,7 @@ static uint8_t BoardDemo_SendFrozenTrace(void)
     used += size;
     next_finished = 1U;
   }
-  if (used > 0 && HAL_UART_Transmit_IT(&huart1,(uint8_t *)message,(uint16_t)used) == HAL_OK)
+  if (used > 0 && HAL_UART_Transmit_IT(&huart3,(uint8_t *)message,(uint16_t)used) == HAL_OK)
   {
     cursor[0] = next_cursor[0]; cursor[1] = next_cursor[1];
     began = next_began; finished = next_finished;
@@ -496,7 +497,7 @@ static void BoardDemo_SendSpeedTelemetry(uint32_t now)
   uint8_t live = Trial_LiveOp();
   if (live)
   {
-    if (now-speed_telemetry_timestamp < 20U || huart1.gState != HAL_UART_STATE_READY) return;
+    if (now-speed_telemetry_timestamp < 20U || huart3.gState != HAL_UART_STATE_READY) return;
     speed_telemetry_timestamp = now;
     int n = snprintf(message,sizeof(message),
       "live:%u,%c,%lu,%u,%d,%ld,%ld,%ld,%ld,%d,%d,%d,%d,%u,%u\n",
@@ -526,12 +527,12 @@ static void BoardDemo_SendSpeedTelemetry(uint32_t now)
       live_ntc_div = (uint8_t)((live_ntc_div + 1U) % 10U);
     }
     if (n>0 && n<(int)sizeof(message))
-      (void)HAL_UART_Transmit_IT(&huart1,(uint8_t*)message,(uint16_t)n);
+      (void)HAL_UART_Transmit_IT(&huart3,(uint8_t*)message,(uint16_t)n);
     return;
   }
   if (BoardDemo_SendFrozenTrace()) return;
   if (now - speed_telemetry_timestamp < SPEED_TELEMETRY_PERIOD_MS ||
-      huart1.gState != HAL_UART_STATE_READY) return;
+      huart3.gState != HAL_UART_STATE_READY) return;
   speed_telemetry_timestamp = now;
   int length = snprintf(message, sizeof(message),
     "foc:%u,%u,%d,%d,%d,%d,%d,%d,%d,%d,%ld,%ld,%u,%lu,%lu,%lu,%lu,%lu,%u,%d,%d,%u,%d,%d,%d,%d\n",
@@ -654,7 +655,7 @@ static void BoardDemo_SendSpeedTelemetry(uint32_t now)
     (unsigned)Trial_Id(), (unsigned)Trial_Status(), (unsigned)TorqueControl_AcquisitionReady());
   if (extra <= 0 || extra >= (int)sizeof(message) - length) return;
   length += extra;
-  (void)HAL_UART_Transmit_IT(&huart1, (uint8_t *)message, (uint16_t)length);
+  (void)HAL_UART_Transmit_IT(&huart3, (uint8_t *)message, (uint16_t)length);
 }
 
 static void BoardDemo_FormatCurrent(char text[5], int16_t value)
@@ -1377,82 +1378,110 @@ static void BoardDemo_DrawCalibrationScreen(void)
   BoardDemo_DrawText(8U, 82U, "POWER OFF RESETS ZERO", 1U, ST7789_COLOR_YELLOW);
 }
 
-static void BoardDemo_DrawIntro(uint32_t ms)
+static int BoardDemo_DisplayMode(uint8_t op, int value)
 {
-  BoardDemo_FillScreen(0x0883U);
-  for (unsigned i=0;i<17;i++) {
-    unsigned d=i>8?i-8:8-i;
-    unsigned h=5+(8-d)*3;
-    BoardDemo_FillRect(53+i*8,36-h,5,2*h,
-      i>ms/55 ? 0x21C8U : i<9 ? 0x5738U : 0xFD8CU);
+  switch (op) {
+    case 'o': return LCD_OPEN;
+    case 'v': return LCD_SPEED;
+    case 'p': return LCD_POSITION;
+    case 'h': case 'l': case 'r': return LCD_LINK;
+    case 'z': return LCD_CAL;
+    case 'g':
+      switch(value) {
+        case KNOB_TEETH: return LCD_RATCHET;
+        case KNOB_SPRING: return LCD_SPRING;
+        case KNOB_FREE: return LCD_FREE;
+        case KNOB_GLIDE: return LCD_GLIDE;
+        case KNOB_HOME: return LCD_HOME;
+        default: return value>=KNOB_DAMPED ? LCD_DAMP : LCD_GEAR;
+      }
+    default: return LCD_CURRENT;
   }
-  BoardDemo_DrawText(31,76,"FOC STUDIO",3,ST7789_COLOR_WHITE);
-  BoardDemo_FillRect(30,114,180,4,0x21C8U);
-  if (ms>=7) BoardDemo_FillRect(30,114,ms>1260?180:ms/7,4,0x5738U);
 }
 
-static void BoardDemo_DrawLive(uint8_t op)
+enum { UI_FULL, UI_ICON, UI_GEARS, UI_UNCHANGED };
+static uint8_t update_area;
+static int previous_mode=-1, previous_state, previous_value;
+static uint32_t last_full;
+static LcdMotion previous_motion;
+
+static void BoardDemo_ModeFrame(int mode,int state,int value)
 {
-  const uint16_t mint=0x5738U, amber=0xFD8CU;
-  int fx=Trial_Target();
-  const char *knob_title=fx==KNOB_TEETH?"RATCHET":fx==KNOB_SPRING?"SPRING":
-    fx==KNOB_FREE?"FREE DIAL":fx==KNOB_GLIDE?"GLIDE":fx==KNOB_HOME?"HOME":
-    fx>=KNOB_DAMPED?"DAMPED":"DETENT";
-  const char *title=op=='g'?knob_title:op=='h'?"HAPTIC LINK":
-    op=='l'?"M1 TO M2":op=='r'?"M2 TO M1":op=='p'?"POSITION":
-    op=='v'?"VELOCITY":op=='z'?"ZERO IQ":"CURRENT";
-  BoardDemo_FillScreen(0x0883U);
-  BoardDemo_DrawText(10,9,title,2,ST7789_COLOR_WHITE);
-  BoardDemo_DrawText(184,9,"LIVE",2,mint);
-  if (op=='g' && fx<=3) {
-    int gear=Trial_Target();
-    for (int i=0;i<3;i++) {
-      char digit[2]={(char)('1'+i),0};
-      BoardDemo_FillRect(8+77*i,36,69,84,gear==i+1?ST7789_COLOR_CYAN:0x19A7U);
-      BoardDemo_DrawText(29+77*i,60,digit,5,gear==i+1?0x0883U:ST7789_COLOR_WHITE);
+  uint32_t now=HAL_GetTick();
+  int full=mode!=previous_mode || state!=previous_state || value!=previous_value ||
+           ST7789_NeedsFullFrame() || now-last_full>=3000U;
+  int dynamic=(state==LCD_LIVE || state==LCD_HOLD) && mode!=LCD_CAL;
+  LcdMotion sample={0};
+  if(dynamic) {
+    for(int k=0;k<2;k++) {
+      if(mode==LCD_CURRENT) {
+        sample.iq[k]=TorqueControl_GetIq(k+1)*foc_encoder_direction[k];
+      } else if(mode==LCD_OPEN) {
+        sample.speed[k]=encoder_speed_rpm[k];
+      } else {
+        if(mode!=LCD_SPEED) {
+          float a=TorqueControl_GetPosition(k+1);
+          if(mode>=LCD_GEAR && mode<=LCD_DAMP) a-=TorqueControl_KnobOrigin(k);
+          float d=-a*(180.0f/FOC_PI);
+          if(mode==LCD_GEAR || mode==LCD_SPRING || mode==LCD_DAMP)
+            d=FOC_Clamp(d,-100.0f,100.0f);
+          else d=remainderf(d,360.0f);
+          sample.angle[k]=(int16_t)lroundf(d);
+        }
+        if(mode==LCD_SPEED || mode==LCD_FREE || mode==LCD_GLIDE)
+          sample.speed[k]=(int16_t)lroundf(TorqueControl_GetVelocity(k+1)*(60.0f/FOC_TWO_PI));
+      }
     }
+  }
+  if(!full && (!dynamic || !memcmp(&sample,&previous_motion,sizeof sample))) {
+    update_area=UI_UNCHANGED;
     return;
   }
-  if (op=='g') {
-    char info[32];
-    if (fx>=KNOB_DAMPED) snprintf(info,sizeof info,"DAMPING %d%%",fx-KNOB_DAMPED);
-    else snprintf(info,sizeof info,"%s",fx==KNOB_TEETH?"M1 > M2 RATCHET":"DUAL DIAL");
-    BoardDemo_DrawText(10,38,info,2,mint);
-    for (int i=0;i<2;i++) {
-      snprintf(info,sizeof info,"M%d %d RPM",i+1,(int)lroundf(TorqueControl_GetVelocity(i+1)*9.549297f));
-      BoardDemo_DrawText(10,68+32*i,info,2,i?amber:mint);
-    }
-    return;
-  }
-  int linked=op=='h'||op=='l'||op=='r';
-  const char *unit=op=='p'?"DEG":op=='v'?"RPM":"MA";
-  char text[32];
-  int target=Trial_Target();
-  if (linked && target<0) target=-target;
-  snprintf(text,sizeof text,"%s %d %s",linked?"MAX":"SET",target,unit);
-  BoardDemo_DrawText(10,35,text,2,0xB638U);
-  for (int i=0;i<2;i++) {
-    int value=op=='p'?(int)lroundf(TorqueControl_GetPosition(i+1)*57.29578f):
-              op=='v'?(int)lroundf(TorqueControl_GetVelocity(i+1)*9.549297f):
-              TorqueControl_GetIq(i+1)*foc_encoder_direction[i];
-    uint16_t color=i?amber:mint;
-    int y=58+38*i;
-    BoardDemo_FillRect(8,y,224,34,0x19A7U);
-    BoardDemo_FillRect(8,y,4,34,color);
-    BoardDemo_DrawText(21,y+10,i?"M2":"M1",2,color);
-    snprintf(text,sizeof text,"%d",value);
-    BoardDemo_DrawText(176-18*strlen(text),y+6,text,3,color);
-    BoardDemo_DrawText(187,y+10,unit,2,ST7789_COLOR_WHITE);
-  }
+  if(full) {
+    LcdMode_Draw(render_buffer,mode,state,value,now);
+    previous_mode=mode; previous_state=state; previous_value=value;
+    last_full=now;
+  } else update_area=mode==LCD_GEAR ? UI_GEARS : UI_ICON;
+  if(dynamic) LcdMode_Update(render_buffer,mode,&sample);
+  previous_motion=sample;
 }
 
 static void BoardDemo_DrawPage(uint8_t page)
 {
+  MotorUI_Status status=MotorUI_GetStatus(&ui);
   uint8_t op=Trial_LiveOp();
-  if (op && !current_fault_code && MotorUI_GetStatus(&ui)!=MOTOR_UI_FAULT) {
-    BoardDemo_DrawLive(op);
-    return;
+  int16_t detail=0;
+  int value=op ? Trial_Target() : 0;
+  int state=LCD_IDLE;
+  /* Preserve fault, local editing and diagnostic pages. */
+  if (!current_fault_code && status!=MOTOR_UI_FAULT && status!=MOTOR_UI_BLOCKED &&
+      status!=MOTOR_UI_EDITING && status!=MOTOR_UI_WAIT_ADC) {
+    if (status==MOTOR_UI_CALIBRATING || op=='z') {
+      op='z';
+      state=LCD_ALIGN;
+    } else if (MotorUI_IsRunning()) {
+      state=status==MOTOR_UI_HOLD ? LCD_HOLD : LCD_LIVE;
+      if (op=='l') value=2;
+      if (op=='r') value=3;
+      if (op=='h') value=value<0 ? -1 : 1;
+    } else if ((op=Trial_DisplayMode(&detail))!=0) {
+      value=detail;
+      state=LCD_SELECTED;
+    }
+    if (!op) {
+      if (page==PAGE_OPENLOOP || page==PAGE_ENCODER) {
+        op=page==PAGE_OPENLOOP ? 'o' : 'v';
+        value=OpenLoopMotor_GetTargetRpm();
+      } else if (page==PAGE_POSITION) op='p';
+      else if (page==PAGE_TORQUE) { op='i'; value=TorqueControl_GetTarget(); }
+    }
+    if (op) {
+      int mode=BoardDemo_DisplayMode(op,value);
+      BoardDemo_ModeFrame(mode,state,value);
+      return;
+    }
   }
+  previous_mode=-1;
   if (page == PAGE_FLASH) BoardDemo_DrawFlashScreen();
   else if (page == PAGE_ADC) BoardDemo_DrawAdcScreen();
   else if (page == PAGE_ENCODER || page == PAGE_OPENLOOP) BoardDemo_DrawEncoderScreen();
@@ -1655,13 +1684,13 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 static uint8_t trial_rx;
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart)
 {
-  if (uart != &huart1) return;
+  if (uart != &huart3) return;
   if (!uart->ErrorCode) Trial_Byte(trial_rx);
   (void)HAL_UART_Receive_IT(uart, &trial_rx, 1U);
 }
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
 {
-  if (uart == &huart1) {
+  if (uart == &huart3) {
     __HAL_UART_CLEAR_OREFLAG(uart);
     if (uart->RxState == HAL_UART_STATE_READY)
       (void)HAL_UART_Receive_IT(uart, &trial_rx, 1U);
@@ -1692,7 +1721,7 @@ void BoardDemo_Init(void)
   MT6816_Init(&encoder2, &hspi2, ENC2_SPI_CS_GPIO_Port, ENC2_SPI_CS_Pin);
   OpenLoopMotor_Init();
   TorqueControl_Init();
-  (void)HAL_UART_Receive_IT(&huart1, &trial_rx, 1U);
+  (void)HAL_UART_Receive_IT(&huart3, &trial_rx, 1U);
 
   WS2812_Init(&htim4, TIM_CHANNEL_1);
   Buzzer_Play(3U, 150U, 150U);
@@ -1846,13 +1875,16 @@ void BoardDemo_Process(void)
   else if (button == MOTOR_BUTTON_SHORT)
   {
     uint8_t blocked = 0U;
-    if (MotorUI_WantsStart(&ui))
+    int16_t preview_detail;
+    uint8_t viewing = Trial_DisplayMode(&preview_detail) && !running;
+    if (!viewing && MotorUI_WantsStart(&ui))
     {
       (void)BoardDemo_StartReady((uint8_t)(ui.page != PAGE_OPENLOOP));
       blocked = start_block_reason;
     }
     BoardDemo_ResetRotary();
-    MotorUI_Key(&ui, encoder1.raw_angle, encoder2.raw_angle, blocked);
+    /* First press leaves host preview without starting a hidden local page. */
+    if (!viewing) MotorUI_Key(&ui, encoder1.raw_angle, encoder2.raw_angle, blocked);
     if (ui.page == PAGE_POSITION && TorqueControl_IsActive())
       position_counts[0] = position_counts[1] = 0;
   }
@@ -1878,15 +1910,19 @@ void BoardDemo_Process(void)
     ST7789_Process();
     uint32_t elapsed = DWT->CYCCNT - began;
     if (elapsed > ui_flush_max_cycles) ui_flush_max_cycles = elapsed;
-    if (!ST7789_FrameBusy() && now - screen_timestamp >= 100U)
+    uint32_t refresh_ms=intro_active ? 50U : (previous_mode<0 && !running ? 100U : 33U);
+    if (!ST7789_FrameBusy() && now - screen_timestamp >= refresh_ms)
     {
       screen_timestamp = now;
       began = DWT->CYCCNT;
+      update_area=UI_FULL;
       render_buffer = ui_frame;
-      if (intro_active) BoardDemo_DrawIntro(now-intro_start);
+      if (intro_active) LcdMode_Boot(render_buffer,now-intro_start);
       else BoardDemo_DrawPage(current_page);
       render_buffer = NULL;
-      (void)ST7789_QueueFrame(ui_frame);
+      if(update_area==UI_FULL) (void)ST7789_QueueFrame(ui_frame);
+      else if(update_area==UI_ICON) (void)ST7789_QueueRegion(ui_frame,150,36,80,88);
+      else if(update_area==UI_GEARS) (void)ST7789_QueueRegion(ui_frame,8,125,224,10);
       elapsed = DWT->CYCCNT - began;
       if (elapsed > ui_render_max_cycles) ui_render_max_cycles = elapsed;
     }

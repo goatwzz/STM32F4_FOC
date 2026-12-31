@@ -56,6 +56,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/buzzer.c
     Core/Src/board_demo.c
     Core/Src/motor_ui.c
+    Core/Src/lcd_mode.c
     Core/Src/w25q32.c
     Core/Src/mt6816.c
     Core/Src/open_loop_motor.c

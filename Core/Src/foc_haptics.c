@@ -274,7 +274,9 @@ static float EffectCurrent(unsigned i, float dt, const float pos[2],
      * 11 Hz phase-lag limit cycles at high damping while keeping crisp spring feel. */
     float vf = fvel[i];
     float vd = fabsf(vf) > 0.08f ? vf : 0.0f;
-    iq = -0.360f * x - damping * vd;
+    /* A/rad: firmer plain spring, unchanged damped response and current cap. */
+    const float stiffness = effect == KNOB_SPRING ? 0.520f : 0.360f;
+    iq = -stiffness * x - damping * vd;
   } else if (effect == KNOB_GLIDE) {
     /* Latch once per push. Re-sampling every speed peak creates positive
      * feedback. A brief cogging dip should not release the speed latch. */

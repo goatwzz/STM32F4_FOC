@@ -60,7 +60,7 @@ void ADC_IRQHandler(void);
 void CAN1_RX0_IRQHandler(void);
 void DMA2_Stream0_IRQHandler(void);
 /* USER CODE BEGIN EFP */
-void USART1_IRQHandler(void);
+void USART3_IRQHandler(void);
 
 /* USER CODE END EFP */
 

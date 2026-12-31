@@ -283,7 +283,7 @@ class Intro(QWidget):
         p.drawText(QRectF(lock_x+wf_w+gap,ty,tw+8.0,48.0),Qt.AlignVCenter|Qt.AlignLeft,title)
 
 
-EFFECTS={2:'三档旋钮',10:'齿轮与棘轮',11:'纯弹簧',100:'阻尼弹簧',12:'自由拨盘',13:'惯性滑行'}
+EFFECTS={2:'三档旋钮',10:'齿轮棘轮',11:'纯弹簧',100:'阻尼弹簧',12:'自由拨盘',13:'惯性滑行'}
 EFFECT_TEXT={10:'M1 正转进齿   ·   反转 M2 保持',11:'双轴独立  ·  松手回弹',
              12:'自由转动  ·  无档位',13:'轻推滑行  ·  按停制动',19:'双轴复位  ·  保持原位'}
 
@@ -439,6 +439,7 @@ class Scope(QWidget):
 
     def __init__(self,title,index,unit,minimum):
         super().__init__()
+        self.setAttribute(Qt.WA_OpaquePaintEvent)
         self.title,self.i,self.unit,self.minimum=title,index,unit,minimum
         self.rows=[]
         self.scroll_ms=0.0
@@ -478,7 +479,19 @@ class Scope(QWidget):
             p.setPen(QColor('#6f85a0'))
             p.drawText(QRectF(w-170,10,150,28),Qt.AlignRight|Qt.AlignVCenter,'等待采样')
         font.setPointSize(10);font.setBold(False);p.setFont(font)
+        # Clip a line segment at the scrolling right boundary. Keep the logged
+        # samples, numeric readouts and commanded steps completely untouched.
         points=rows
+        if rows and right<len(self.rows) and rows[-1][2]<end:
+            a,b=rows[-1],self.rows[right]
+            gap=b[2]-a[2]
+            if 0<gap<=80:
+                edge=list(a)
+                edge[2]=end
+                fraction=(end-a[2])/gap
+                for col in (i,i+1,11,12):
+                    edge[col]=a[col]+(b[col]-a[col])*fraction
+                points=rows+[edge]
         top=max([self.minimum]+[abs(r[j]) for r in points for j in (i,i+1)])
         step=10**math.floor(math.log10(top))
         top=math.ceil(top*1.05/step*4)*step/4
@@ -529,7 +542,7 @@ class Scope(QWidget):
         if not n: return
         # Decimate dense long windows to ~1 sample/pixel to keep 30+ FPS smooth.
         stride=max(1,n//max(1,int(dx))) if n>int(dx)*2 else 1
-        sampled=points[::stride]
+        sampled=points[::stride] if stride>1 else points
         if stride>1 and sampled[-1] is not points[-1]:
             sampled.append(points[-1])
         path=QPainterPath()
@@ -551,7 +564,14 @@ class Scope(QWidget):
             p.setBrush(QColor(c))
             p.drawEllipse(QPointF(xx,yy),4,4)
             p.setBrush(Qt.NoBrush)
-        p.setPen(QPen(QColor(c),1.4,Qt.DashLine) if reference else QPen(QColor(c),2.2))
+        # Cosmetic strokes use the raster engine's thin-line path even at high DPI.
+        # Offset the second pass by one device pixel for legibility.
+        p.setPen(QPen(QColor(c),0,Qt.DashLine if reference else Qt.SolidLine))
         p.drawPath(path)
+        if not reference:
+            p.save()
+            p.translate(0,1/self.devicePixelRatioF())
+            p.drawPath(path)
+            p.restore()
 
 

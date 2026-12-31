@@ -15,6 +15,11 @@ from demo_link import Link, FIELDS, LIMITS, CURRENT_SECONDS
 from foc_widgets import (A, B, MODES, STYLE, EFFECTS, EFFECT_TEXT, _tick,
     label, btn, waveform, Brand, Intro, Dial, AxisPanel, TargetBox, Scope)
 
+def display_gear(n):
+    # Motor coordinates are CCW-positive. Reversing 1..3 is its own inverse.
+    return 4-n if 1 <= n <= 3 else n
+
+
 class Console(QMainWindow):
     exported=pyqtSignal(str)
     def __init__(self):
@@ -200,7 +205,7 @@ class Console(QMainWindow):
             b.setCheckable(True)
             b.setMinimumHeight(70)
             self.gears.append(b)
-            gears.insertWidget(2,b,1)  # CCW-positive: gear 3 sits on the left.
+            gears.insertWidget(1+i,b,1)  # left to right: 1, 2, 3
         self.effect_panel(2)
         right.addWidget(self.gearbox)
         self.axes=AxisPanel()
@@ -220,6 +225,13 @@ class Console(QMainWindow):
         root.addWidget(self.log)
         self.select('g')
         self.timer=QTimer(self)
+        # Keep rendering independent of serial polling and heartbeat deadlines.
+        self.paint_timer=QTimer(self)
+        self.paint_timer.setTimerType(Qt.PreciseTimer)
+        self.paint_timer.setInterval(16)
+        self.paint_timer.timeout.connect(self.advance_plot)
+        self._plot_dirty=False
+        self._head=None
         self.timer.timeout.connect(self.poll)
         self.timer.start(10)
         self.poll()
@@ -256,9 +268,16 @@ class Console(QMainWindow):
                 sep.setStyleSheet(f'color:#2e435e;font-size:{pt:g}pt;')
 
     def refresh(self):
+        previous=self.port.currentData()
         self.port.clear()
-        for p in sorted(comports(),key=lambda p:p.vid!=0x1a86):
-            self.port.addItem(p.device+('  CH340' if p.vid==0x1a86 else ''),p.device)
+        def wireless(p):
+            return (p.vid,p.pid)==(0x1a86,0x55d6) or 'CH9143' in (p.description or '').upper()
+        for p in sorted(comports(),key=lambda p:(not wireless(p),p.vid!=0x1a86)):
+            label='CH9143' if wireless(p) else ('CH340' if 'CH340' in (p.description or '').upper() else '')
+            self.port.addItem((p.device+'  '+label).rstrip(),p.device)
+            self.port.setItemData(self.port.count()-1,p.description,Qt.ToolTipRole)
+        if previous and self.port.findData(previous)>=0:
+            self.port.setCurrentIndex(self.port.findData(previous))
 
     def activate_mode(self,key):
         """Sidebar clicks only switch the panel; never auto-start motor motion."""
@@ -326,8 +345,7 @@ class Console(QMainWindow):
         if d and d.own and d.own[1]=='g':
             try: d.effect(code)
             except ValueError as e: self.message(str(e))
-        elif d and self.op=='g' and self.go.isEnabled():
-            self.command('g')
+        # Idle selections only update the LCD. Motion requires the Start button.
 
     def adjust_damping(self,*_):
         if self.effects.currentData()!=100: return
@@ -361,7 +379,7 @@ class Console(QMainWindow):
 
     def shift(self,gear):
         if not self.link: return
-        try: self.link.shift(gear)
+        try: self.link.shift(display_gear(gear))
         except ValueError as e: self.message(str(e))
         except OSError as e: self.disconnect(str(e))
 
@@ -439,12 +457,44 @@ class Console(QMainWindow):
             try: self.link.stop()
             except OSError as e: self.disconnect(str(e))
 
+    def advance_plot(self):
+        if self.pause.isChecked() or not self.history:
+            self.paint_timer.stop()
+            return
+        now=time.monotonic()
+        latest=self.history[-1][2]
+        playing=self.link and self.link.own and not self.link.stopping
+        # Only the plot is delayed, by roughly two samples. Smooth packet bursts
+        # against monotonic time and never predict a value beyond the last sample.
+        if self._head is None:
+            self._head=max(self.history[0][2],latest-40)
+        dt=(now-getattr(self,'_paint_at',now))*1000
+        self._paint_at=now
+        before=self._head
+        if not playing or latest-before>180 or dt>180:
+            self._head=latest
+        else:
+            phase=latest-before-40
+            self._head=min(latest,before+dt*max(.9,min(1.1,1+phase*.002)))
+        if self._plot_dirty:
+            self._plot_dirty=False
+            self.plot(self._head-latest)
+        elif self._head!=before:
+            for scope in self.scopes:
+                scope.scroll_ms=self._head-latest
+                if scope.isVisible(): scope.update()
+        if not playing or self._head>=latest and now-self._last_rx>.10:
+            self.paint_timer.stop()
+            self._head=None
+
     def freeze(self):
         self.pause.setText('继续波形' if self.pause.isChecked() else '冻结波形')
         for scope in self.scopes:
             scope.scroll_ms=0
         if self.pause.isChecked():
-            self.update_speed_plot()
+            self.paint_timer.stop()
+            self._head=None
+            self.plot()
         else:
             self.plot()
 
@@ -486,12 +536,12 @@ class Console(QMainWindow):
         speed.rows=speed_plot(raw,ms)
         speed.update()
 
-    def plot(self):
+    def plot(self,scroll_ms=0):
         # The frozen raw snapshot also supports changing the display window.
-        self.plot_time=time.monotonic()
+
         rows=list(self.history)
         for s in self.scopes:
-            s.scroll_ms=0
+            s.scroll_ms=scroll_ms
             s.rows=rows
             s.offset=0.0
             s.window=self.span.currentData()
@@ -560,13 +610,20 @@ class Console(QMainWindow):
     def poll(self):
         d=self.link
         if d:
-            try: rows=d.poll()
+            try:
+                rows=d.poll()
+                if d.online() and not d.own and not d.pending and not d.stopping and not d.openloop and d.state==0 and not d.fault:
+                    direction=(self.target.value()>0)-(self.target.value()<0)
+                    if self.op=='h': direction=-1 if self.reverse.isChecked() else 1
+                    detail=self.effect_code() if self.op=='g' else direction
+                    d.preview_mode(self.op,detail)
             except OSError as e:
                 self.disconnect(str(e))
                 return
             for r in rows:
                 if self.history and (self.history[-1][0]!=r[0] or self.history[-1][2]>r[2]):
                     self.history.clear()
+                    self._head=None
                     self.pause.setChecked(False)
                     self.pause.setText('冻结波形')
                 self.resistance.update(r)
@@ -576,18 +633,11 @@ class Console(QMainWindow):
                 self.update_stats()
                 if not self.pause.isChecked():
                     self._plot_dirty=True
-            if getattr(self,'_plot_dirty',False) and not self.pause.isChecked():
-                if not self.timer.isActive() or time.monotonic()-getattr(self,'plot_time',0)>=0.032:
-                    self._plot_dirty=False
-                    self.plot()
-            elif not rows and d.own and not self.pause.isChecked() and self.span.currentData()<=.5 and hasattr(self,'plot_time'):
-                # Move the time axis between frames. Never synthesize Iq samples.
-                elapsed=(time.monotonic()-self.plot_time)*1000
-                if 0<elapsed<20:
-                    for scope in self.scopes:
-                        if scope.isVisible():
-                            scope.scroll_ms=elapsed
-                            scope.update()
+                    self._last_rx=time.monotonic()
+                    if not self.paint_timer.isActive():
+                        self._paint_at=self._last_rx
+                        self.paint_timer.start()
+                        self.advance_plot()
         online=bool(d and d.online())
         frame=d.frame if online and d.own and not d.stopping else None
         self.update_instruments(frame)
@@ -609,7 +659,7 @@ class Console(QMainWindow):
             self.effect_panel(2)
         for n,b in enumerate(self.gears,1):
             b.setEnabled(knob and 1<=d.frame[4]<=3 and not d.selection)
-            b.setChecked(bool(knob and d.frame[4]==n))
+            b.setChecked(bool(knob and display_gear(d.frame[4])==n))
         self.mark.setEnabled(bool(online and d.can_mark()))
         self.home.setEnabled(bool(online and d.saved_home and d.cal and d.ready and not fault and
             not d.openloop and (idle or (d.own and d.state==2 and not d.stopping and d.own[1]!='z')) and not home_pending))
@@ -675,7 +725,7 @@ class Console(QMainWindow):
             if d.frame and op=='g' and d.frame[4]>3:
                 code=d.frame[4]
                 name='双轴复位' if code==19 else ('阻尼弹簧  %d%%'%(code-100) if code>=100 else EFFECTS.get(code,'旋钮'))
-            elif d.frame and op=='g': name+='   '+('—','一档','二档','三档')[d.frame[4]] if 0<=d.frame[4]<=3 else ''
+            elif d.frame and op=='g': name+='   '+('—','一档','二档','三档')[display_gear(d.frame[4])] if 0<=d.frame[4]<=3 else ''
             elif d.frame and op!='z':
                 name+=f'  {d.frame[4]} {MODES[op][-1]}'
             note=d.notice

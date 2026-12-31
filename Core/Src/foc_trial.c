@@ -31,6 +31,19 @@ int16_t Trial_Target(void) { return Trial_LiveOp()=='g' ? TorqueControl_KnobCode
 uint16_t Trial_Id(void) { return id; }
 uint8_t Trial_Status(void) { return status; }
 
+/* Display-only frames never change the control session, heartbeat or UI page. */
+static uint8_t display_mode;
+static int16_t display_detail;
+static uint32_t display_tick, local_tick;
+static uint8_t local_priority;
+
+uint8_t Trial_DisplayMode(int16_t *detail)
+{
+  if (!display_mode || HAL_GetTick()-display_tick >= 1600U) return 0;
+  *detail=display_detail;
+  return display_mode;
+}
+
 void Trial_Byte(uint8_t b)
 {
   uint8_t next = (uint8_t)((rx_head + 1U) & (TRIAL_RX_RING_SIZE - 1U));
@@ -76,6 +89,25 @@ void Trial_Process(MotorUI *ui, uint8_t local_event, uint8_t (*ready)(uint16_t *
         break;
       }
     }
+  }
+  if (local_event) {
+    display_mode=0;
+    local_tick=now;
+    local_priority=1;
+  }
+  if (local_priority && now-local_tick >= 8000U) local_priority=0;
+  if (op=='D') {
+    uint8_t m=p[7];
+    int16_t detail=(int16_t)word(p+5);
+    if (word(p+3)==0 && !local_priority && status!=1 && !MotorUI_IsRunning() &&
+        !ui->edit && !ui->blocked && TorqueControl_GetState()==TORQUE_CONTROL_IDLE &&
+        ((m=='g' && TorqueControl_KnobValid(detail)) ||
+         ((m=='i'||m=='v'||m=='p'||m=='h') && detail>=-1 && detail<=1))) {
+      display_mode=m;
+      display_detail=detail;
+      display_tick=now;
+    }
+    op=0; /* Always run the existing timeout and stop checks below. */
   }
   if (status == 1) {
     if (!running && TorqueControl_GetState() == TORQUE_CONTROL_RUNNING) {
@@ -190,6 +222,7 @@ void Trial_Process(MotorUI *ui, uint8_t local_event, uint8_t (*ready)(uint16_t *
     TorqueControl_SetGains(NULL);
     return;
   }
+  display_mode=0;
   live = demo ? op : 0U;
   if (live) {
     /* Suppress the offline trace dump for the 50 Hz live stream. */

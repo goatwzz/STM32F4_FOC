@@ -66,7 +66,7 @@ extern ADC_HandleTypeDef hadc3;
 extern CAN_HandleTypeDef hcan1;
 extern DMA_HandleTypeDef hdma_tim4_ch1;
 /* USER CODE BEGIN EV */
-extern UART_HandleTypeDef huart1;
+extern UART_HandleTypeDef huart3;
 
 /* USER CODE END EV */
 
@@ -277,9 +277,9 @@ void DMA2_Stream0_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
-void USART1_IRQHandler(void)
+void USART3_IRQHandler(void)
 {
-  HAL_UART_IRQHandler(&huart1);
+  HAL_UART_IRQHandler(&huart3);
 }
 
 /* USER CODE END 1 */
